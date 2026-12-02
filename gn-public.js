@@ -235,20 +235,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule()});motion.addEventListener?.('change',schedule);go(0);
    }catch(e){console.warn('GoO Ninks photo carousel:',e.message)}
   }
-    async function homePhotoCarousel(){
-   const root=document.querySelector('#gnHomeCarousel'),track=document.querySelector('#gnHomeCarouselTrack');if(!root||!track)return;
-   try{const {data,error}=await api.from('gn_home_carousel').select('id,title,image_url,sort_order').eq('active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:true}).limit(20);if(error)throw error;const photos=(data||[]).filter(p=>validUrl(p.image_url));if(!photos.length)return;
-    root.hidden=false;track.replaceChildren();const slides=[];photos.forEach((p,i)=>{const s=put(track,'figure','gn-home-carousel-slide');s.setAttribute('aria-roledescription','slide');const im=put(s,'img');im.src=validUrl(p.image_url);im.alt=String(p.title||'GoO Ninks');im.loading=i?'lazy':'eager';im.decoding='async';slides.push(s)});
-    const controls=document.querySelector('#gnHomeCarouselControls'),dots=document.querySelector('#gnHomeCarouselDots'),prev=document.querySelector('#gnHomeCarouselPrev'),next=document.querySelector('#gnHomeCarouselNext'),multi=photos.length>1;controls.hidden=!multi;dots.replaceChildren();let active=0,timer=null,hover=false,focus=false,touch=null;const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    const buttons=photos.map((p,i)=>{const b=put(dots,'button','gn-home-carousel-dot');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>go(i);return b});
-    const schedule=()=>{clearTimeout(timer);if(multi&&!hover&&!focus&&!motion.matches&&!document.hidden)timer=setTimeout(()=>go(active+1),5500)};
-    const go=i=>{active=(i+photos.length)%photos.length;track.style.transform='translate3d(-'+active*100+'%,0,0)';slides.forEach((s,n)=>s.setAttribute('aria-hidden',String(n!==active)));buttons.forEach((b,n)=>{b.classList.toggle('is-active',n===active);b.setAttribute('aria-current',String(n===active))});schedule()};
-    prev.onclick=()=>go(active-1);next.onclick=()=>go(active+1);root.onmouseenter=()=>{hover=true;schedule()};root.onmouseleave=()=>{hover=false;schedule()};root.onfocusin=()=>{focus=true;schedule()};root.onfocusout=e=>{if(!root.contains(e.relatedTarget)){focus=false;schedule()}};
-    const vp=root.querySelector('.gn-home-carousel-viewport');vp.ontouchstart=e=>touch=e.touches[0]?.clientX??null;vp.ontouchend=e=>{if(touch===null)return;const dx=(e.changedTouches[0]?.clientX??touch)-touch;if(Math.abs(dx)>45&&multi)go(active+(dx<0?1:-1));touch=null};
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule()});motion.addEventListener?.('change',schedule);go(0);
-   }catch(e){console.warn('GoO Ninks photo carousel:',e.message)}
-  }
-  async function promos(){
+    async function promos(){
   if(!document.querySelector('#gnSpecialOffers'))return;
   try{
    const {data,error}=await api.from('gn_promotions')
