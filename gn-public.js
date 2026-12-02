@@ -204,7 +204,7 @@
   if(!box||!empty)return;
   box.replaceChildren();
   const eligible=liveOffers.filter(p=>p&&typeof p.title==='string'&&p.title.trim().length>0);
-  empty.hidden=eligible.length>0;box.hidden=eligible.length===0;
+  empty.hidden=true;box.hidden=eligible.length===0;
   const words=offerLang();
   eligible.forEach(p=>{
    const card=put(box,'article','gn-special-offer');
