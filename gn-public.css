@@ -279,3 +279,13 @@
 .gn-ad-popup-close:hover{background:#20251f;color:#fff}
 @media(max-width:600px){.gn-ad-popup{padding:16px}.gn-ad-popup-panel{width:94vw;height:78vh}.gn-ad-popup-close{top:-10px;right:-8px;width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.gn-ad-popup{transition:none}}
+
+/* Desktop refinement: keep the ad centered, spacious, and fully visible on large screens */
+@media (min-width: 1024px){
+  .gn-ad-popup{padding:32px}
+  .gn-ad-popup-panel{width:min(980px,84vw);height:min(82vh,760px)}
+  .gn-ad-popup-close{top:-16px;right:-16px;width:40px;height:40px;font-size:28px}
+}
+@media (min-width: 1600px){
+  .gn-ad-popup-panel{width:min(1040px,78vw);height:min(84vh,800px)}
+}
