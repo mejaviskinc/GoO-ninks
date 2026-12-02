@@ -260,3 +260,11 @@
 #special-price-home .gn-home-carousel-slide img{display:block;width:100%!important;height:100%!important;object-fit:cover!important}
 #special-price-home .gn-home-carousel-controls{padding:12px 0!important}
 @media(max-width:700px){#special-price-home .gn-home-carousel-viewport{aspect-ratio:4/5!important}}
+
+/* Full-bleed homepage photo: extend beyond the framed content to the viewport edges */
+#special-price-home .gn-special-inner{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-left:0!important;border-right:0!important}
+#special-price-home .gn-special-display{width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding:0!important;border:0!important}
+#special-price-home #gnHomeCarousel{width:100vw!important;margin:0!important;padding:0!important}
+#special-price-home .gn-home-carousel-viewport{width:100vw!important;max-width:none!important;aspect-ratio:16/7!important}
+#special-price-home .gn-home-carousel-slide img{width:100%!important;height:100%!important;object-fit:cover!important}
+@media(max-width:700px){#special-price-home .gn-home-carousel-viewport{aspect-ratio:4/5!important}}
