@@ -289,3 +289,32 @@
 @media (min-width: 1600px){
   .gn-ad-popup-panel{width:min(1040px,78vw);height:min(84vh,800px)}
 }
+
+/* Desktop carousel: preserve the complete uploaded photo instead of cropping it */
+@media (min-width: 701px){
+  #special-price-home .gn-home-carousel-viewport{
+    height:auto!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    overflow:hidden;
+    background:#e9e6dc;
+  }
+  #special-price-home .gn-home-carousel-track{
+    height:auto!important;
+    min-height:0!important;
+    align-items:flex-start!important;
+  }
+  #special-price-home .gn-home-carousel-slide{
+    height:auto!important;
+    min-height:0!important;
+    align-self:flex-start!important;
+  }
+  #special-price-home .gn-home-carousel-slide img{
+    display:block;
+    width:100%!important;
+    height:auto!important;
+    max-height:78vh;
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
