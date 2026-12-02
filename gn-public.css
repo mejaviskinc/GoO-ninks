@@ -226,3 +226,12 @@
 .gn-home-carousel-dot{width:6px;height:6px;padding:0;border:0;border-radius:99px;background:#aeb2a3;cursor:pointer}.gn-home-carousel-dot.is-active{width:22px;background:#46513f}
 @media(max-width:700px){.gn-home-carousel{margin:20px 0 22px}.gn-home-carousel-viewport{max-height:520px}}
 @media(prefers-reduced-motion:reduce){.gn-home-carousel-track{transition:none}}
+
+/* Edge-to-edge homepage photo carousel inside the brown frame */
+.gn-special-display{padding:0!important;min-height:0}
+.gn-special-display-head{display:none!important}
+.gn-home-carousel{width:100%;margin:0!important;padding:0;min-width:0}
+.gn-home-carousel-viewport{width:100%;aspect-ratio:16/9;max-height:none;background:#e0e1d3}
+.gn-home-carousel-controls{padding:12px 0 14px;min-height:0}
+.gn-home-carousel-dots{justify-content:center}
+@media(max-width:700px){.gn-home-carousel-viewport{aspect-ratio:4/5;max-height:none}.gn-home-carousel-controls{padding:10px 0 12px}}
