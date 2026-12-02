@@ -230,7 +230,7 @@
     const buttons=photos.map((p,i)=>{const b=put(dots,'button','gn-home-carousel-dot');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>go(i);return b});
     const schedule=()=>{clearTimeout(timer);if(multi&&!hover&&!focus&&!motion.matches&&!document.hidden)timer=setTimeout(()=>go(active+1),5500)};
     const go=i=>{active=(i+photos.length)%photos.length;track.style.transform='translate3d(-'+active*100+'%,0,0)';slides.forEach((s,n)=>s.setAttribute('aria-hidden',String(n!==active)));buttons.forEach((b,n)=>{b.classList.toggle('is-active',n===active);b.setAttribute('aria-current',String(n===active))});schedule()};
-    prev.onclick=()=>go(active-1);next.onclick=()=>go(active+1);root.onmouseenter=()=>{hover=true;schedule()};root.onmouseleave=()=>{hover=false;schedule()};root.onfocusin=()=>{focus=true;schedule()};root.onfocusout=e=>{if(!root.contains(e.relatedTarget)){focus=false;schedule()}};
+    if(prev)prev.onclick=()=>go(active-1);if(next)next.onclick=()=>go(active+1);root.onmouseenter=()=>{hover=true;schedule()};root.onmouseleave=()=>{hover=false;schedule()};root.onfocusin=()=>{focus=true;schedule()};root.onfocusout=e=>{if(!root.contains(e.relatedTarget)){focus=false;schedule()}};
     const vp=root.querySelector('.gn-home-carousel-viewport');vp.ontouchstart=e=>touch=e.touches[0]?.clientX??null;vp.ontouchend=e=>{if(touch===null)return;const dx=(e.changedTouches[0]?.clientX??touch)-touch;if(Math.abs(dx)>45&&multi)go(active+(dx<0?1:-1));touch=null};
     document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule()});motion.addEventListener?.('change',schedule);go(0);
    }catch(e){console.warn('GoO Ninks photo carousel:',e.message)}
