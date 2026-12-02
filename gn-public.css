@@ -268,3 +268,14 @@
 #special-price-home .gn-home-carousel-viewport{width:100vw!important;max-width:none!important;aspect-ratio:16/7!important}
 #special-price-home .gn-home-carousel-slide img{width:100%!important;height:100%!important;object-fit:cover!important}
 @media(max-width:700px){#special-price-home .gn-home-carousel-viewport{aspect-ratio:4/5!important}}
+
+/* Clean floating advertisement: image only, with a single close control */
+.gn-ad-popup{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(12,15,12,.58);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s ease}
+.gn-ad-popup.is-visible{opacity:1;visibility:visible}
+.gn-ad-popup-panel{position:relative;display:block;width:min(900px,92vw);height:min(78vh,680px);background:transparent;overflow:visible}
+.gn-ad-popup-image-link{display:block;width:100%;height:100%;overflow:hidden;background:transparent}
+.gn-ad-popup-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.gn-ad-popup-close{position:absolute;z-index:2;top:-15px;right:-15px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#fff;color:#20251f;font:400 27px/1 Arial,sans-serif;box-shadow:0 3px 18px rgba(0,0,0,.22);cursor:pointer}
+.gn-ad-popup-close:hover{background:#20251f;color:#fff}
+@media(max-width:600px){.gn-ad-popup{padding:16px}.gn-ad-popup-panel{width:94vw;height:78vh}.gn-ad-popup-close{top:-10px;right:-8px;width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.gn-ad-popup{transition:none}}
