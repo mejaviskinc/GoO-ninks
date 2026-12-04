@@ -222,6 +222,21 @@
    link.target='_blank';link.rel='noopener noreferrer';
   });
  }
+  async function homeHeroVideo(){
+   const video=document.querySelector('#gnHomeHeroVideo'),fallback=document.querySelector('#gnHeroFallback');
+   if(!video||!fallback)return;
+   try{
+    const {data,error}=await api.from('gn_home_hero_video').select('title,video_url').eq('active',true).maybeSingle();
+    if(error)throw error;
+    const source=validUrl(data?.video_url);if(!source)return;
+    video.src=source;video.poster=fallback.currentSrc||fallback.src;video.hidden=false;fallback.hidden=true;
+    const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if(reduceMotion){video.autoplay=false;video.controls=true;video.preload='metadata';return}
+    video.play().catch(()=>{video.controls=true});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else if(!reduceMotion)video.play().catch(()=>{})});
+   }catch(error){console.warn('GoO Ninks homepage hero video:',error.message)}
+  }
+
   async function homeReels(){
    const root=document.querySelector('#gnReelsFeed'),section=document.querySelector('#gooninks-reels');
    if(!root||!section)return;
@@ -412,5 +427,5 @@
  form.addEventListener('submit',async e=>{e.preventDefault();if(honey.value)return;const raw=address.value.trim();const payload={name:name.value.trim(),email:raw.includes('@')?raw:'',phone:raw.includes('@')?'':raw,interest:interest.value.trim(),consent:true,source:'website'};submit.disabled=true;try{const {error}=await api.from('gn_leads').insert(payload);if(error)throw error;note.textContent=t[4];form.reset()}catch(err){console.warn('Lead submission:',err.message);note.textContent=dynamicWords().error}finally{submit.disabled=false}});
  }
  async function articlePage(){const root=document.querySelector('#articleBody');if(!root)return false;const slug=new URLSearchParams(location.search).get('slug');if(!slug||!/^[a-z0-9-]{1,180}$/.test(slug)){root.textContent='Artikel tidak ditemukan';return true}const {data,error}=await api.from('gn_articles').select('title,body,excerpt,image_url,created_at').eq('slug',slug).eq('status','published').maybeSingle();if(error||!data){root.textContent='Artikel tidak ditemukan';return true}root.replaceChildren();document.title=data.title+' | GoO Ninks';document.querySelector('meta[name="description"]')?.setAttribute('content',data.excerpt||data.title);document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);document.querySelector('meta[property="og:description"]')?.setAttribute('content',data.excerpt||data.title);const canonical=location.origin+'/article.html?slug='+encodeURIComponent(slug);document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical);document.querySelector('meta[property="og:url"]')?.setAttribute('content',canonical);put(root,'h1','gn-story-title',data.title);put(root,'small','',new Date(data.created_at).toLocaleDateString('id-ID'));const cover=validUrl(data.image_url);if(cover){const img=put(root,'img','gn-story-image');img.src=cover;img.alt=data.title}put(root,'div','gn-story-body',data.body);return true}
- if(await articlePage()){await inventory();return;}await Promise.allSettled([inventory(),promos(),homePhotoCarousel(),homeReels(),ads(),articles()]);leads();syncDynamicLanguage();
+ if(await articlePage()){await inventory();return;}await Promise.allSettled([inventory(),promos(),homePhotoCarousel(),homeHeroVideo(),homeReels(),ads(),articles()]);leads();syncDynamicLanguage();
 })();
