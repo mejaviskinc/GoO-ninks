@@ -323,6 +323,37 @@
      video.addEventListener('playing',()=>{errorNote.hidden=true;play.textContent='Jeda';play.setAttribute('aria-label','Jeda video')});
      cards.push({card,video,play});
     });
+    // Seamless automatic horizontal loop: duplicate the rail once, then scroll by half its width.
+    const loopCopies=cards.map(({card})=>{
+     const clone=card.cloneNode(true);clone.dataset.loopClone='true';
+     const cloneVideo=clone.querySelector('video'),clonePlay=clone.querySelector('.gn-reel-play'),cloneSound=clone.querySelector('.gn-reel-sound');
+     if(cloneVideo){cloneVideo.muted=true;cloneVideo.defaultMuted=true;cloneVideo.loop=true;cloneVideo.autoplay=true;cloneVideo.playsInline=true;cloneVideo.play().catch(()=>{});}
+     clone.addEventListener('click',event=>{if(event.target.closest('button'))return;window.location.href='/story-reels.html#reel-'+encodeURIComponent(clone.dataset.reelId||'')});
+     clone.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.target.closest('button')){event.preventDefault();window.location.href='/story-reels.html#reel-'+encodeURIComponent(clone.dataset.reelId||'')}});
+     if(clonePlay&&cloneVideo)clonePlay.addEventListener('click',()=>{if(cloneVideo.paused){cloneVideo.play().then(()=>{clonePlay.textContent='Jeda';clonePlay.setAttribute('aria-label','Jeda video')}).catch(()=>{})}else{cloneVideo.pause();clonePlay.textContent='Putar';clonePlay.setAttribute('aria-label','Putar video')}});
+     if(cloneSound&&cloneVideo)cloneSound.addEventListener('click',()=>{cloneVideo.muted=!cloneVideo.muted;cloneSound.textContent=cloneVideo.muted?'Suara mati':'Suara aktif';cloneSound.setAttribute('aria-label',cloneVideo.muted?'Aktifkan suara video':'Matikan suara video');if(!cloneVideo.paused)cloneVideo.play().catch(()=>{})});
+     root.append(clone);return clone;
+    });
+    const loopPoint=loopCopies[0]?loopCopies[0].offsetLeft-cards[0].card.offsetLeft:0;
+    if(loopPoint>0&&!autoMotion.matches){
+     root.classList.add('gn-reels-auto-loop');let lastFrame=0,paused=false,raf=0;
+     const tick=now=>{
+      if(!paused&&!document.hidden){
+       const elapsed=lastFrame?Math.min(now-lastFrame,40):16;
+       root.scrollLeft+=elapsed*0.028; // about 28 px/second
+       if(root.scrollLeft>=loopPoint)root.scrollLeft-=loopPoint;
+      }
+      lastFrame=now;raf=requestAnimationFrame(tick);
+     };
+     raf=requestAnimationFrame(tick);
+     root.addEventListener('mouseenter',()=>{paused=true});
+     root.addEventListener('mouseleave',()=>{paused=false});
+     root.addEventListener('touchstart',()=>{paused=true},{passive:true});
+     root.addEventListener('touchend',()=>{setTimeout(()=>{paused=false},1200)},{passive:true});
+     root.addEventListener('focusin',()=>{paused=true});
+     root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget))paused=false});
+     document.addEventListener('visibilitychange',()=>{if(document.hidden)loopCopies.forEach(card=>card.querySelector('video')?.pause());else loopCopies.forEach(card=>card.querySelector('video')?.play().catch(()=>{}))});
+    }
     const activate=(active)=>{
      active.video.play().then(()=>{active.play.textContent='Jeda';active.play.setAttribute('aria-label','Jeda video')}).catch(()=>{active.play.textContent='Putar';active.play.setAttribute('aria-label','Putar video')});
     };
