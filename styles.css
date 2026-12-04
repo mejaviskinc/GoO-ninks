@@ -387,3 +387,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  z-index:0!important;
 }
 .hero-visual>.gn-home-hero-video[hidden]{display:none!important}
+
+
+/* HERO VIDEO ROOT FIX · full-bleed media layer inside editorial hero */
+.gn-editorial-hero .hero-inner{display:flex!important;position:relative!important;isolation:isolate;min-height:clamp(560px,72vh,780px)!important;overflow:hidden}
+.gn-editorial-hero .hero-inner::after{z-index:1!important;pointer-events:none}
+.gn-editorial-hero #gnHeroVisual{position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;flex:none!important;display:block!important;border-radius:0!important}
+.gn-editorial-hero #gnHeroVisual>img,.gn-editorial-hero #gnHeroVisual>.gn-home-hero-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center 38%!important}
+.gn-editorial-hero .hero-copy{z-index:2!important;width:min(760px,100%);min-height:inherit;justify-content:center}
+.gn-editorial-hero #gnHeroVisual .hero-image-label{z-index:2!important}
+@media(max-width:600px){.gn-editorial-hero .hero-inner{min-height:clamp(560px,82svh,740px)!important}.gn-editorial-hero #gnHeroVisual>img,.gn-editorial-hero #gnHeroVisual>.gn-home-hero-video{object-position:58% center!important}.gn-editorial-hero .hero-copy{min-height:clamp(560px,82svh,740px);padding:58px 24px 82px}}
