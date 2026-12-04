@@ -162,9 +162,9 @@
   }
  }
  async function inventory(){
-  const {data,error}=await api.from('gn_inventory').select('sku,product_name,price,stock,visible,image_url,category,archived,preorder,preorder_lead_days,gallery_media');
+  const {data,error}=await api.from('gn_inventory').select('sku,catalog_id,product_name,price,stock,visible,image_url,category,archived,preorder,preorder_lead_days,gallery_media');
   if(error){console.warn('Inventory:',error.message);return}products=data||[];
-  if(typeof PRODUCTS!=='undefined'){PRODUCTS.forEach(p=>{const r=products.find(x=>x.sku===p.id);if(r){p.name=r.product_name;p.price=r.price;p.stock=r.stock;p.visible=Boolean(r.visible&&!r.archived&&(r.stock===null||Number(r.stock)>=1));p.image_url=validUrl(r.image_url);p.category=r.category;p.preorder=r.preorder;p.preorder_lead_days=r.preorder_lead_days}else p.visible=false});window.GN_INVENTORY_READY=true;if(typeof renderProducts==='function')renderProducts();if(typeof window.GN_SYNC_CART_STOCK==='function')window.GN_SYNC_CART_STOCK();else if(typeof renderCart==='function')renderCart()}
+  if(typeof PRODUCTS!=='undefined'){let cartSkuChanged=false;PRODUCTS.forEach(p=>{const oldSku=p.id;const r=products.find(x=>x.catalog_id===oldSku);if(r){p.id=r.sku;p.name=r.product_name;p.price=r.price;p.stock=r.stock;p.visible=Boolean(r.visible&&!r.archived&&(r.stock===null||Number(r.stock)>=1));p.image_url=validUrl(r.image_url);p.category=r.category;p.preorder=r.preorder;p.preorder_lead_days=r.preorder_lead_days;if(oldSku!==r.sku){cart.forEach(item=>{if(item.id===oldSku){item.id=r.sku;cartSkuChanged=true}})}}else p.visible=false});if(cartSkuChanged)persist();window.GN_INVENTORY_READY=true;if(typeof renderProducts==='function')renderProducts();if(typeof window.GN_SYNC_CART_STOCK==='function')window.GN_SYNC_CART_STOCK();else if(typeof renderCart==='function')renderCart()}
   const grid=document.querySelector('#productGrid');if(!grid)return;
   photos();new MutationObserver(photos).observe(grid,{childList:true});
   if(document.body.dataset.page==='collection'){
