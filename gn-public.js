@@ -225,35 +225,66 @@
   async function homeHeroVideo(){
    const video=document.querySelector('#gnHomeHeroVideo');
    if(!video)return;
-   const showNoVideo=()=>{video.pause();video.removeAttribute('src');video.hidden=true};
+   const reveal=()=>{video.hidden=false;video.removeAttribute('hidden')};
+   const showNoVideo=()=>{
+    video.pause();
+    video.removeAttribute('src');
+    video.hidden=true;
+    video.setAttribute('hidden','');
+   };
    try{
-    /* Only order by created_at: older installations may not have updated_at. */
+    /* The admin writes one canonical row (id=1). Keep this query aligned with that contract. */
     const {data,error}=await api.from('gn_home_hero_video')
-     .select('title,video_url')
+     .select('id,title,video_url,active')
+     .eq('id',1)
      .eq('active',true)
-     .order('created_at',{ascending:false})
-     .limit(1)
      .maybeSingle();
     if(error)throw error;
     const source=validUrl(data?.video_url);
     if(!source){showNoVideo();return}
-    const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;
-    video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+    const reduceMotion=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+    video.pause();
+    video.muted=true;
+    video.defaultMuted=true;
+    video.loop=true;
+    video.playsInline=true;
+    video.controls=false;
+    video.setAttribute('muted','');
+    video.setAttribute('playsinline','');
+    video.setAttribute('webkit-playsinline','');
     video.preload=reduceMotion?'metadata':'auto';
-    video.hidden=false;
+    video.addEventListener('loadedmetadata',reveal,{once:true});
     video.addEventListener('loadeddata',()=>{
-     video.hidden=false;
+     reveal();
      if(!reduceMotion)video.play().catch(()=>{video.controls=true});
     },{once:true});
-    video.addEventListener('error',()=>{console.warn('GoO Ninks homepage hero video: file failed to load');showNoVideo()});
-    video.src=source;video.load();
-    if(reduceMotion){video.controls=true;video.addEventListener('loadedmetadata',()=>{video.hidden=false},{once:true});return}
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else if(!video.hidden)video.play().catch(()=>{video.controls=true})});
-   }catch(error){showNoVideo();console.warn('GoO Ninks homepage hero video:',error.message)}
+    video.addEventListener('canplay',reveal,{once:true});
+    video.addEventListener('error',()=>{
+     console.warn('GoO Ninks homepage hero video: file failed to load',video.error?.code||'unknown');
+     showNoVideo();
+    },{once:true});
+    video.src=source;
+    reveal();
+    video.load();
+    if(video.readyState>=2){
+     reveal();
+     if(!reduceMotion)video.play().catch(()=>{video.controls=true});
+    }else if(reduceMotion){
+     video.controls=true;
+    }else{
+     /* Keep the media visible while the browser fetches/decodes the first frame. */
+     video.play().catch(()=>{video.controls=true});
+    }
+    document.addEventListener('visibilitychange',()=>{
+     if(document.hidden)video.pause();
+     else if(!video.hidden&&!reduceMotion)video.play().catch(()=>{video.controls=true});
+    });
+   }catch(error){
+    showNoVideo();
+    console.warn('GoO Ninks homepage hero video:',error.message);
+   }
   }
-
-  async function homeReels(){
+async function homeReels(){
    const root=document.querySelector('#gnReelsFeed'),section=document.querySelector('#gooninks-reels');
    if(!root||!section)return;
    const showMessage=(message)=>{root.replaceChildren();const note=put(root,'div','gn-reels-status',message);note.setAttribute('role','status')};
