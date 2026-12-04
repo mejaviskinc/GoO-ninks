@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="Tonton video Story GoO Ninks. Jelajahi koleksi dan cerita dalam video vertikal.">
+<link rel="canonical" href="https://gooninks.co.id/story-reels.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoO Ninks">
+<meta property="og:title" content="Story | GoO Ninks">
+<meta property="og:description" content="Stories in motion by GoO Ninks.">
+<title>Story | GoO Ninks</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="/gn-config.js"></script>
+<style>
+:root{color-scheme:dark;font-family:'DM Sans',sans-serif;background:#10100e;color:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;background:#10100e}
+body{margin:0;min-height:100%;background:#10100e}
+.story-topbar{position:fixed;z-index:20;inset:0 0 auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px clamp(16px,4vw,56px);background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);pointer-events:none}
+.story-brand,.story-nav{pointer-events:auto}
+.story-brand img{display:block;width:174px;height:34px;object-fit:contain;filter:brightness(0) invert(1)}
+.story-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.story-nav::-webkit-scrollbar{display:none}
+.story-nav a{color:#eee9df;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.04em;opacity:.82}
+.story-nav a:hover,.story-nav a[aria-current=page]{opacity:1;color:#d9c7a4}
+#storyFeed{width:100%;margin:0}
+.story-slide{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;background:#090909;isolation:isolate}
+.story-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090909}
+.story-slide:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 24%,transparent 55%,rgba(0,0,0,.66))}
+.story-meta{position:absolute;z-index:3;left:clamp(20px,6vw,90px);right:100px;bottom:max(34px,env(safe-area-inset-bottom));max-width:650px;text-shadow:0 2px 16px #0008}
+.story-eyebrow{font-size:9px;letter-spacing:.22em;color:#e2cfaa;font-weight:700;margin:0 0 10px}
+.story-meta h1{font:500 clamp(28px,5vw,54px)/1.08 'Playfair Display',Georgia,serif;margin:0 0 10px;letter-spacing:-.025em}
+.story-caption{font-size:13px;line-height:1.65;color:#f3f0e9;max-width:580px;margin:0;white-space:pre-line}
+.story-actions{position:absolute;z-index:4;right:clamp(14px,4vw,48px);bottom:max(40px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:17px}
+.story-action{width:54px;min-height:54px;border:1px solid #ffffff70;border-radius:999px;background:#1111118c;color:white;display:grid;place-items:center;gap:2px;padding:8px 4px;backdrop-filter:blur(12px);cursor:pointer;font:600 10px 'DM Sans',sans-serif}
+.story-action .glyph{font-size:23px;line-height:1}
+.story-action small{font-size:9px;color:#f4f0e8}
+.story-action.is-liked{color:#f4a2a2;border-color:#f4a2a2}
+.story-action:focus-visible,.story-nav a:focus-visible{outline:2px solid #e2cfaa;outline-offset:3px}
+.story-audio{position:absolute;z-index:4;top:100px;right:clamp(14px,4vw,48px)}
+.story-audio button{border:1px solid #ffffff70;border-radius:30px;background:#1119;color:white;padding:9px 13px;font:600 10px 'DM Sans',sans-serif;cursor:pointer;backdrop-filter:blur(12px)}
+.story-status{min-height:100svh;display:grid;place-items:center;padding:30px;text-align:center;color:#ded8ca;line-height:1.7;scroll-snap-align:start}
+.story-status p{max-width:460px}
+.story-status a{color:#e2cfaa}
+.story-progress{position:fixed;z-index:15;right:0;top:0;width:3px;height:100svh;background:#ffffff18;pointer-events:none}
+.story-progress span{display:block;width:100%;height:0;background:#d9c7a4;transition:height .12s linear}
+@media(max-width:700px){
+ .story-topbar{min-height:64px;display:block;padding:10px 14px 8px;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.2))}
+ .story-brand img{width:142px;height:28px}
+ .story-nav{gap:20px;margin-top:7px;padding-bottom:2px}
+ .story-nav a{font-size:11px}
+ .story-slide{min-height:480px}
+ .story-video{object-fit:contain}
+ .story-meta{left:18px;right:76px;bottom:max(28px,env(safe-area-inset-bottom))}
+ .story-meta h1{font-size:clamp(25px,7vw,36px)}
+ .story-caption{font-size:11px;line-height:1.5}
+ .story-actions{right:12px;bottom:max(32px,env(safe-area-inset-bottom));gap:12px}
+ .story-action{width:46px;min-height:46px}
+ .story-action .glyph{font-size:20px}
+ .story-audio{top:104px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="story-topbar">
+<a class="story-brand" href="/" aria-label="GoO Ninks Beranda"><img src="/gooninks-horizontal-logo.svg" alt="GoO Ninks" width="174" height="34"></a>
+<nav class="story-nav" aria-label="Navigasi utama">
+<a href="/">Beranda</a><a href="/collection.html">Koleksi</a><a href="/special-price.html">Special Price</a><a href="/story-reels.html" aria-current="page">Story</a><a href="/story.html">Cerita Kami</a><a href="/journal.html">Jurnal</a><a href="/contact.html">Kontak</a>
+</nav>
+</header>
+<main id="storyFeed" aria-label="Video Story GoO Ninks">
+<div class="story-status" role="status"><p>Memuat Story GoO Ninks…</p></div>
+</main>
+<div class="story-progress" aria-hidden="true"><span id="storyProgress"></span></div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ 'use strict';
+ const feed=document.getElementById('storyFeed'),progress=document.getElementById('storyProgress');
+ const cfg=window.GN_CONFIG;
+ const validUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
+ const fmt=value=>Number(value||0).toLocaleString('id-ID');
+ let client=null,observer=null,slides=[],visitor='';
+ try{visitor=localStorage.getItem('gn-reels-visitor')||'';if(!visitor){visitor=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2);localStorage.setItem('gn-reels-visitor',visitor)}}catch(_){visitor='visitor-'+Math.random().toString(36).slice(2)}
+ const rpc=async(name,args)=>{if(!client)throw Error('Statistik belum tersedia');const {data,error}=await client.rpc(name,args);if(error)throw error;return data};
+ const setCount=(node,value)=>{node.textContent=fmt(value)};
+ const showStatus=message=>{feed.replaceChildren();const box=document.createElement('div');box.className='story-status';const p=document.createElement('p');p.textContent=message;box.append(p);feed.append(box)};
+ const makeAction=(glyph,label)=>{const b=document.createElement('button');b.type='button';b.className='story-action';const icon=document.createElement('span');icon.className='glyph';icon.setAttribute('aria-hidden','true');icon.textContent=glyph;const count=document.createElement('b');count.textContent='0';const small=document.createElement('small');small.textContent=label;b.append(icon,count,small);return {button:b,count,icon,small}};
+ const recordView=async(item,node)=>{if(item.viewed)return;item.viewed=true;try{const result=await rpc('gn_reel_view',{p_video_id:item.id});setCount(node,result?.views??result?.view_count??Number(node.textContent)+1)}catch(_){/* Keep the feed usable if optional analytics RPC is unavailable. */}};
+ const render=async()=>{
+  if(!cfg?.url||!cfg?.publishableKey||!window.supabase?.createClient){showStatus('Story belum dapat dimuat. Silakan muat ulang halaman.');return}
+  client=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  const {data,error}=await client.from('gn_home_videos').select('id,title,caption,video_url').eq('status','published').order('sort_order',{ascending:true}).order('created_at',{ascending:false}).limit(100);
+  if(error){console.error('Story feed:',error);showStatus('Video Story belum dapat dimuat. Coba muat ulang beberapa saat lagi.');return}
+  const videos=(data||[]).filter(row=>validUrl(row.video_url));
+  if(!videos.length){showStatus('Belum ada video Story yang dipublikasikan. Video yang berstatus Published di dashboard admin akan muncul otomatis di sini.');return}
+  feed.replaceChildren();slides=[];
+  videos.forEach((item,index)=>{
+   const section=document.createElement('section');section.className='story-slide';section.dataset.index=String(index);
+   const video=document.createElement('video');video.className='story-video';video.src=validUrl(item.video_url);video.playsInline=true;video.loop=true;video.muted=true;video.preload=index===0?'auto':'metadata';video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.setAttribute('aria-label',item.title||'Video GoO Ninks');video.controls=false;
+   const meta=document.createElement('div');meta.className='story-meta';
+   const eyebrow=document.createElement('p');eyebrow.className='story-eyebrow';eyebrow.textContent='GOO NINKS · STORIES IN MOTION';
+   const title=document.createElement('h1');title.textContent=item.title||'GoO Ninks';
+   meta.append(eyebrow,title);
+   if(item.caption){const caption=document.createElement('p');caption.className='story-caption';caption.textContent=item.caption;meta.append(caption)}
+   const actions=document.createElement('div');actions.className='story-actions';
+   const like=makeAction('♡','Suka'),share=makeAction('↗','Bagikan'),views=makeAction('◉','Views');
+   like.button.setAttribute('aria-label','Sukai video');
+   like.button.addEventListener('click',async()=>{
+    like.button.disabled=true;
+    try{const result=await rpc('gn_reel_toggle_like',{p_video_id:item.id,p_visitor_id:visitor});const liked=!!result?.liked;like.button.classList.toggle('is-liked',liked);like.icon.textContent=liked?'♥':'♡';setCount(like.count,result?.likes??result?.like_count??0);like.button.setAttribute('aria-pressed',String(liked))}
+    catch(err){like.small.textContent='Belum aktif';console.warn('Like Story:',err)}
+    finally{like.button.disabled=false}
+   });
+   share.button.addEventListener('click',async()=>{
+    const url=new URL(location.href);url.hash='reel-'+encodeURIComponent(item.id);
+    try{if(navigator.share)await navigator.share({title:item.title||'GoO Ninks Story',text:item.caption||'Tonton Story GoO Ninks',url:url.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);share.small.textContent='Tersalin'}else{window.prompt('Salin tautan video:',url.href)}}catch(err){if(err.name!=='AbortError')share.small.textContent='Gagal'}
+   });
+   actions.append(like.button,share.button,views.button);
+   const audio=document.createElement('div');audio.className='story-audio';const sound=document.createElement('button');sound.type='button';sound.textContent='Aktifkan suara';sound.setAttribute('aria-pressed','false');sound.addEventListener('click',()=>{video.muted=!video.muted;sound.textContent=video.muted?'Aktifkan suara':'Matikan suara';sound.setAttribute('aria-pressed',String(!video.muted));if(video.paused)video.play().catch(()=>{})});audio.append(sound);
+   section.append(video,meta,actions,audio);feed.append(section);
+   const entry={id:String(item.id),video,section,viewed:false,viewNode:views.count};slides.push(entry);
+   rpc('gn_reel_get_stats',{p_video_id:item.id}).then(result=>{setCount(like.count,result?.likes??result?.like_count??0);setCount(views.count,result?.views??result?.view_count??0)}).catch(()=>{});
+  });
+  if(observer)observer.disconnect();
+  observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   const slide=slides[Number(entry.target.dataset.index)];if(!slide)return;
+   if(entry.isIntersecting&&entry.intersectionRatio>=.65){slide.video.play().catch(()=>{});recordView(slide,slide.viewNode)}
+   else slide.video.pause();
+  }),{threshold:[.2,.65,.9]});
+  slides.forEach(slide=>observer.observe(slide.section));
+  slides[0]?.video.play().catch(()=>{});
+  recordView(slides[0],slides[0].viewNode);
+  const hash=decodeURIComponent(location.hash.replace(/^#reel-/,''));
+  if(hash){const index=slides.findIndex(slide=>slide.id===hash);if(index>=0)slides[index].section.scrollIntoView()}
+ };
+ const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.height=(max>0?Math.min(100,scrollY/max*100):0)+'%';};
+ window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);render().then(updateProgress);
+});
+</script>
+</body>
+</html>
