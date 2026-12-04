@@ -129,8 +129,8 @@
 #gooninks-reels .gn-reels-inner{width:100%;max-width:900px;margin-inline:auto}
 #gnReelsFeed.gn-reels-feed{
   display:flex!important;
-  width:min(100%,560px)!important;
-  max-width:560px!important;
+  width:min(100%,340px)!important;
+  max-width:340px!important;
   height:auto!important;
   aspect-ratio:9/16!important;
   max-height:none!important;
@@ -157,8 +157,8 @@
 }
 @media(max-width:700px){
   #gnReelsFeed.gn-reels-feed{
-    width:min(100%,340px)!important;
-    max-width:340px!important;
+    width:min(100%,120px)!important;
+    max-width:120px!important;
     aspect-ratio:9/16!important;
   }
   #gnReelsFeed .gn-reel-card{aspect-ratio:9/16!important}
