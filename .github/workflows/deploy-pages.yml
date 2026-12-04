@@ -38,6 +38,7 @@ on:
       - gn-public.js
       - gn-public.css
       - gn-reels.css
+      - gn-reels-viewer.js
       - gn-product-gallery.css
       - gn-footer-payments.css
       - gn-payment-doku.svg
