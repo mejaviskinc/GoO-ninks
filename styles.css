@@ -486,3 +486,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .gn-editorial-hero .hero-copy-clean .hero-cta .text-btn:hover{
  background:#525d47!important;border-color:#525d47!important;transform:translateY(-2px)!important;
 }
+
+
+/* FINAL FIX · CTA text color and reliable Reels card affordance · 2026-12-05 */
+.gn-editorial-hero .hero-copy-clean .hero-cta a.text-btn,
+.gn-editorial-hero .hero-copy-clean .hero-cta a.text-btn:visited,
+.gn-editorial-hero .hero-copy-clean .hero-cta a.text-btn span{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+.gn-editorial-hero .hero-copy-clean .hero-cta a.text-btn{cursor:pointer!important}
+#gooninks-reels #gnReelsFeed .gn-reel-card{cursor:pointer!important;pointer-events:auto!important;touch-action:pan-y!important}
+#gooninks-reels #gnReelsFeed .gn-reel-video{pointer-events:none!important}
+#gooninks-reels #gnReelsFeed .gn-reel-shade{pointer-events:none!important}
+#gooninks-reels #gnReelsFeed .gn-reel-actions{pointer-events:auto!important}
