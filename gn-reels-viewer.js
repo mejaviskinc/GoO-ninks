@@ -66,13 +66,24 @@ ready(()=>{
   const current=rail.children[activeIndex];if(current){current.querySelector('video')?.play().catch(()=>{});const views=current.querySelector('.gn-viewer-views b');if(views)recordView(items[activeIndex],views)}
  };
  const close=()=>{if(!modal||modal.hidden)return;if(observer)observer.disconnect();rail.querySelectorAll('video').forEach(v=>v.pause());modal.hidden=true;document.body.classList.remove('gn-reel-viewer-open')};
- feed.addEventListener('click',e=>{
-  if(e.target.closest('button'))return;
-  const card=e.target.closest('.gn-reel-card');if(!card)return;
-  e.preventDefault();e.stopPropagation();const index=Array.from(feed.querySelectorAll('.gn-reel-card')).indexOf(card);open(index);
- });
- const mo=new MutationObserver(()=>{feed.querySelectorAll('.gn-reel-card').forEach(card=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Buka video '+(card.querySelector('h3')?.textContent||'GoO Ninks'))})});
- mo.observe(feed,{childList:true});
- feed.querySelectorAll('.gn-reel-card').forEach(card=>{card.setAttribute('role','button');card.setAttribute('tabindex','0')});
+ const bindCard=card=>{
+  if(card.dataset.viewerBound==='1')return;
+  card.dataset.viewerBound='1';
+  card.setAttribute('role','button');card.setAttribute('tabindex','0');
+  card.setAttribute('aria-label','Buka video '+(card.querySelector('h3')?.textContent||'GoO Ninks'));
+  const launch=()=>{const index=Array.from(feed.querySelectorAll('.gn-reel-card')).indexOf(card);if(index>=0)open(index)};
+  card.addEventListener('click',e=>{
+   if(e.target.closest('button'))return;
+   e.preventDefault();e.stopPropagation();launch();
+  });
+  card.addEventListener('keydown',e=>{
+   if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){
+    e.preventDefault();e.stopPropagation();launch();
+   }
+  });
+ };
+ const mo=new MutationObserver(()=>feed.querySelectorAll('.gn-reel-card').forEach(bindCard));
+ mo.observe(feed,{childList:true,subtree:true});
+ feed.querySelectorAll('.gn-reel-card').forEach(bindCard);
 });
 })();
