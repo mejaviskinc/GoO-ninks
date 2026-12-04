@@ -42,3 +42,84 @@
  .gn-shop-story-image,.gn-shop-story-image img{min-height:310px;height:310px}
  .gn-shop-story-copy{padding:38px 22px 46px}
 }
+
+
+/* Video stories: match the wide editorial scale of the main homepage hero. */
+#gnReelsFeed.gn-reels-feed{
+  width:min(100%,1180px)!important;
+  aspect-ratio:16/9!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border-radius:8px;
+  background:#171814;
+  box-shadow:0 20px 54px rgba(35,31,24,.18);
+}
+#gnReelsFeed .gn-reel-card{
+  flex:0 0 100%!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  aspect-ratio:16/9!important;
+}
+#gnReelsFeed .gn-reel-video{
+  object-fit:cover!important;
+  object-position:center!important;
+}
+#gnReelsFeed .gn-reel-shade{
+  padding:clamp(22px,4vw,54px);
+  background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.02) 35%,rgba(0,0,0,.76) 100%);
+}
+#gnReelsFeed .gn-reel-copy{max-width:min(680px,82%)}
+#gnReelsFeed .gn-reel-brand{
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:10px;
+  line-height:1.4;
+  letter-spacing:.2em;
+  margin-bottom:12px;
+}
+#gnReelsFeed .gn-reel-copy h3{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(27px,4vw,48px);
+  line-height:1.08;
+  font-weight:500;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+  margin:0 0 12px;
+  text-shadow:0 2px 16px rgba(0,0,0,.22);
+}
+#gnReelsFeed .gn-reel-caption{
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:clamp(12px,1.2vw,15px);
+  line-height:1.7;
+  font-weight:400;
+  max-width:520px;
+  color:rgba(255,255,255,.94);
+}
+#gnReelsFeed .gn-reel-control{
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:.02em;
+  padding:9px 14px;
+  min-height:38px;
+}
+@media(max-width:700px){
+  #gooninks-reels.gn-reels-section{padding:40px 14px!important}
+  .gn-reels-heading h2{font-size:clamp(32px,8vw,42px)}
+  .gn-reels-heading>p:last-child{font-size:12px;line-height:1.65}
+  #gnReelsFeed.gn-reels-feed{
+    width:100%!important;
+    aspect-ratio:4/5!important;
+    border-radius:7px;
+  }
+  #gnReelsFeed .gn-reel-card{aspect-ratio:4/5!important}
+  #gnReelsFeed .gn-reel-shade{padding:20px 17px 22px}
+  #gnReelsFeed .gn-reel-copy{max-width:calc(100% - 4px)}
+  #gnReelsFeed .gn-reel-copy h3{font-size:clamp(25px,7vw,34px);line-height:1.1;margin-bottom:8px}
+  #gnReelsFeed .gn-reel-caption{font-size:12px;line-height:1.55;max-width:100%}
+  #gnReelsFeed .gn-reel-brand{font-size:9px;letter-spacing:.16em;margin-bottom:8px}
+  #gnReelsFeed .gn-reel-actions{right:10px;top:10px}
+  #gnReelsFeed .gn-reel-control{min-height:34px;padding:7px 11px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#gnReelsFeed .gn-reel-video{scroll-behavior:auto}}
