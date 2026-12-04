@@ -358,8 +358,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .wastra-grid img.motif { transition: none; }
 }
 
-/* Static editorial hero: reliable image fallback, no missing video dependency. */
-.gn-editorial-hero{position:relative;isolation:isolate;overflow:hidden;background:#28271f url('assets/gooninks-hero-editorial-4k.webp') center 38%/cover no-repeat}
+/* Editorial hero uses the admin-managed video only; no static photo fallback. */
+.gn-editorial-hero{position:relative;isolation:isolate;overflow:hidden;background:#171814}
 .gn-editorial-hero .hero-inner{position:relative;display:flex;align-items:center;max-width:1600px;min-height:clamp(560px,72vh,780px)}
 .gn-editorial-hero .hero-inner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.42) 52%,rgba(0,0,0,.10) 100%)}
 .gn-editorial-hero .hero-copy{position:relative;color:#fff;max-width:760px;padding:70px clamp(24px,7vw,110px)}
