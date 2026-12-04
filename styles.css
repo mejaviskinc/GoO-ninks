@@ -397,3 +397,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .gn-editorial-hero .hero-copy{z-index:2!important;width:min(760px,100%);min-height:inherit;justify-content:center}
 .gn-editorial-hero #gnHeroVisual .hero-image-label{z-index:2!important}
 @media(max-width:600px){.gn-editorial-hero .hero-inner{min-height:clamp(560px,82svh,740px)!important}.gn-editorial-hero #gnHeroVisual>img,.gn-editorial-hero #gnHeroVisual>.gn-home-hero-video{object-position:58% center!important}.gn-editorial-hero .hero-copy{min-height:clamp(560px,82svh,740px);padding:58px 24px 82px}}
+
+
+/* CLEAN HOMEPAGE HERO: keep actions below the video and remove dark overlay/filter. */
+.gn-editorial-hero .hero-inner{display:block!important;min-height:0!important;height:auto!important;overflow:visible!important}
+.gn-editorial-hero .hero-inner::after{display:none!important;content:none!important;background:none!important}
+.gn-editorial-hero #gnHeroVisual{position:relative!important;inset:auto!important;width:100%!important;height:clamp(420px,68vw,700px)!important;min-height:0!important;max-height:none!important;overflow:hidden!important}
+.gn-editorial-hero #gnHeroVisual>img,
+.gn-editorial-hero #gnHeroVisual>.gn-home-hero-video{filter:none!important;opacity:1!important}
+.gn-editorial-hero #gnHeroVisual .hero-image-label{display:none!important}
+.gn-editorial-hero .hero-copy.hero-copy-clean{display:flex!important;position:relative!important;z-index:2!important;width:100%!important;min-height:0!important;max-width:none!important;justify-content:center!important;align-items:center!important;padding:24px 20px 34px!important;background:transparent!important}
+.gn-editorial-hero .hero-copy-clean .hero-cta{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:14px!important;margin:0!important}
+@media(max-width:600px){
+ .gn-editorial-hero #gnHeroVisual{height:clamp(280px,78vw,440px)!important}
+ .gn-editorial-hero .hero-copy.hero-copy-clean{padding:18px 16px 28px!important}
+ .gn-editorial-hero .hero-copy-clean .hero-cta{gap:10px!important}
+}
