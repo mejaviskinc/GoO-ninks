@@ -283,7 +283,7 @@
     section.hidden=false;root.replaceChildren();
     const cards=[];
     videos.forEach((item,index)=>{
-     const card=put(root,'article','gn-reel-card');
+     const card=put(root,'article','gn-reel-card');card.dataset.reelId=String(item.id);
      card.setAttribute('aria-roledescription','video');
      const video=put(card,'video','gn-reel-video');
      video.src=validUrl(item.video_url);
