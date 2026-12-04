@@ -284,6 +284,10 @@
     const cards=[];
     videos.forEach((item,index)=>{
      const card=put(root,'article','gn-reel-card');card.dataset.reelId=String(item.id);
+      card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Buka Story '+String(item.title||'GoO Ninks'));
+      const openStory=()=>{window.location.href='/story-reels.html#reel-'+encodeURIComponent(String(item.id))};
+      card.addEventListener('click',event=>{if(event.target.closest('button'))return;openStory()});
+      card.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.target.closest('button')){event.preventDefault();openStory()}});
      card.setAttribute('aria-roledescription','video');
      const video=put(card,'video','gn-reel-video');
      video.src=validUrl(item.video_url);
