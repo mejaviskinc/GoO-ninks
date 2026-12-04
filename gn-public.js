@@ -223,9 +223,9 @@
   });
  }
   async function homeHeroVideo(){
-   const video=document.querySelector('#gnHomeHeroVideo'),fallback=document.querySelector('#gnHeroFallback');
-   if(!video||!fallback)return;
-   const showFallback=()=>{video.hidden=true;fallback.hidden=false};
+   const video=document.querySelector('#gnHomeHeroVideo');
+   if(!video)return;
+   const showNoVideo=()=>{video.pause();video.removeAttribute('src');video.hidden=true};
    try{
     /* Only order by created_at: older installations may not have updated_at. */
     const {data,error}=await api.from('gn_home_hero_video')
@@ -236,22 +236,21 @@
      .maybeSingle();
     if(error)throw error;
     const source=validUrl(data?.video_url);
-    if(!source){showFallback();return}
+    if(!source){showNoVideo();return}
     const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;
     video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.poster=fallback.currentSrc||fallback.src;
     video.preload=reduceMotion?'metadata':'auto';
-    video.hidden=true;fallback.hidden=false;
+    video.hidden=false;
     video.addEventListener('loadeddata',()=>{
-     video.hidden=false;fallback.hidden=true;
+     video.hidden=false;
      if(!reduceMotion)video.play().catch(()=>{video.controls=true});
     },{once:true});
-    video.addEventListener('error',()=>{console.warn('GoO Ninks homepage hero video: file failed to load');showFallback()});
+    video.addEventListener('error',()=>{console.warn('GoO Ninks homepage hero video: file failed to load');showNoVideo()});
     video.src=source;video.load();
-    if(reduceMotion){video.controls=true;video.addEventListener('loadedmetadata',()=>{video.hidden=false;fallback.hidden=true},{once:true});return}
+    if(reduceMotion){video.controls=true;video.addEventListener('loadedmetadata',()=>{video.hidden=false},{once:true});return}
     document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else if(!video.hidden)video.play().catch(()=>{video.controls=true})});
-   }catch(error){showFallback();console.warn('GoO Ninks homepage hero video:',error.message)}
+   }catch(error){showNoVideo();console.warn('GoO Ninks homepage hero video:',error.message)}
   }
 
   async function homeReels(){
