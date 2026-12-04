@@ -237,3 +237,56 @@
  }
  #gooninks-reels #gnReelsFeed .gn-reel-card{width:120px!important;max-width:120px!important}
 }
+
+
+/* FINAL OVERRIDE · horizontal swipeable Reels rail · 2026-12-05
+   Replaces the previous grid/vertical-feed overrides without changing video data loading. */
+#gooninks-reels{overflow:hidden!important}
+#gooninks-reels .gn-reels-inner{width:100%!important;max-width:1180px!important;margin-inline:auto!important}
+#gooninks-reels #gnReelsFeed.gn-reels-feed{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  gap:14px!important;width:100%!important;max-width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:auto!important;margin:0!important;padding:2px 2px 12px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;overscroll-behavior-y:hidden!important;
+  scroll-snap-type:x mandatory!important;scroll-padding-inline:2px;
+  scrollbar-width:thin;scrollbar-color:#a49a86 transparent;
+  background:transparent!important;box-shadow:none!important;border-radius:0!important;
+  touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;
+}
+#gooninks-reels #gnReelsFeed .gn-reel-card{
+  position:relative!important;display:block!important;flex:0 0 240px!important;
+  width:240px!important;max-width:240px!important;height:auto!important;
+  min-height:0!important;aspect-ratio:9/16!important;
+  scroll-snap-align:start!important;scroll-snap-stop:normal!important;
+  overflow:hidden!important;border-radius:12px!important;background:#171814!important;
+}
+#gooninks-reels #gnReelsFeed .gn-reel-video{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+}
+#gooninks-reels #gnReelsFeed .gn-reel-shade{inset:0!important;padding:16px!important}
+#gooninks-reels #gnReelsFeed .gn-reel-copy{max-width:100%!important;min-width:0!important}
+#gooninks-reels #gnReelsFeed .gn-reel-copy h3{font-size:clamp(15px,1.5vw,20px)!important;line-height:1.15!important}
+#gooninks-reels #gnReelsFeed .gn-reel-caption{font-size:11px!important;line-height:1.4!important}
+#gooninks-reels #gnReelsFeed .gn-reel-actions{right:8px!important;top:8px!important;gap:5px!important}
+#gooninks-reels #gnReelsFeed .gn-reel-control{min-height:28px!important;padding:6px 8px!important;font-size:9px!important}
+#gooninks-reels #gnReelsFeed .gn-reels-status{flex:0 0 100%!important;min-height:140px!important}
+@media(max-width:700px){
+  #gooninks-reels.gn-reels-section{padding:40px 14px!important}
+  #gooninks-reels #gnReelsFeed.gn-reels-feed{gap:10px!important;padding-bottom:10px!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-card{flex-basis:120px!important;width:120px!important;max-width:120px!important;border-radius:9px!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-shade{padding:8px!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-brand{font-size:6px!important;letter-spacing:.08em!important;margin-bottom:4px!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-copy h3{font-size:10px!important;line-height:1.12!important;margin-bottom:4px!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-caption{font-size:7px!important;line-height:1.3!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-actions{left:4px!important;right:4px!important;top:4px!important;justify-content:flex-end!important;gap:3px!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-control{min-height:22px!important;padding:4px 5px!important;font-size:6px!important}
+  #gooninks-reels #gnReelsFeed .gn-reel-error{left:4px!important;right:4px!important;top:30px!important;padding:5px!important;font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #gooninks-reels #gnReelsFeed.gn-reels-feed{scroll-behavior:auto!important}
+}
