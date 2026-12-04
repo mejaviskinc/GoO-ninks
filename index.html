@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=20261205-hero-video-nativefit2" rel="stylesheet"/>
+<link href="styles.css?v=20261205-hero-video-fullbleed1" rel="stylesheet"/>
 <!-- Payment chooser styles are inlined below to avoid stale/missing stylesheet cache. -->
 <link href="gn-public.css?v=20261202-desktop-photo-fit1" rel="stylesheet"/>
 <link href="gn-reels.css?v=20261205-horizontal1" rel="stylesheet"/>
@@ -130,7 +130,7 @@
 <div class="hero-inner">
 <div class="hero-visual" id="gnHeroVisual" aria-label="Video utama GoO Ninks"><video id="gnHomeHeroVideo" class="gn-home-hero-video" src="https://etahuzvozoomklsqepyt.supabase.co/storage/v1/object/public/gooninks-hero-video/hero/b5e0ed24-064d-4152-82c5-185b1a8ec2f7.mp4" muted autoplay loop playsinline webkit-playsinline preload="auto" aria-label="Video utama GoO Ninks"></video></div>
 <script>
-(()=>{const frame=document.getElementById('gnHeroVisual'),video=document.getElementById('gnHomeHeroVideo');if(!frame||!video)return;const fit=()=>{if(!video.videoWidth||!video.videoHeight)return;const ratio=video.videoWidth/video.videoHeight,maxW=Math.min(window.innerWidth,1440),maxH=Math.max(180,window.innerHeight*(window.innerWidth<=600?.72:.78)),width=Math.max(1,Math.min(maxW,maxH*ratio));frame.style.setProperty('aspect-ratio',video.videoWidth+'/'+video.videoHeight,'important');frame.style.setProperty('width',width+'px','important');frame.style.setProperty('height','auto','important')};video.addEventListener('loadedmetadata',fit);video.addEventListener('resize',fit);window.addEventListener('resize',fit,{passive:true});if(video.readyState>=1)fit()})();
+(()=>{const frame=document.getElementById('gnHeroVisual'),video=document.getElementById('gnHomeHeroVideo');if(!frame||!video)return;const fit=()=>{if(!video.videoWidth||!video.videoHeight)return;frame.style.setProperty('aspect-ratio',video.videoWidth+'/'+video.videoHeight,'important');frame.style.setProperty('width','100vw','important');frame.style.setProperty('max-width','none','important');frame.style.setProperty('height','auto','important')};video.addEventListener('loadedmetadata',fit);video.addEventListener('resize',fit);window.addEventListener('resize',fit,{passive:true});if(video.readyState>=1)fit()})();
 </script>
 </div>
 <div class="hero-copy hero-copy-clean"><div class="hero-cta"><a class="primary-btn" data-i18n="shopNow" href="collection.html">Jelajahi Koleksi <span aria-hidden="true">↗</span></a><a class="text-btn" data-i18n="ourStory" href="story.html">Cerita Kami ↗</a></div></div>
