@@ -280,8 +280,21 @@
      else if(!video.hidden&&!reduceMotion)video.play().catch(()=>{video.controls=true});
     });
    }catch(error){
-    showNoVideo();
-    console.warn('GoO Ninks homepage hero video:',error.message);
+    /* Keep the current approved public hero asset visible if the settings API is temporarily unavailable. */
+    const fallback=validUrl('https://etahuzvozoomklsqepyt.supabase.co/storage/v1/object/public/gooninks-hero-video/hero/b5e0ed24-064d-4152-82c5-185b1a8ec2f7.mp4');
+    console.warn('GoO Ninks homepage hero video settings could not be loaded; using the current public asset.',error.message);
+    if(!fallback){showNoVideo();return}
+    video.pause();
+    video.muted=true;
+    video.defaultMuted=true;
+    video.loop=true;
+    video.playsInline=true;
+    video.controls=false;
+    video.preload='auto';
+    video.src=fallback;
+    reveal();
+    video.load();
+    video.play().catch(()=>{});
    }
   }
 async function homeReels(){
