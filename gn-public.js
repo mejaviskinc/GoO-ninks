@@ -226,7 +226,7 @@
    const video=document.querySelector('#gnHomeHeroVideo'),fallback=document.querySelector('#gnHeroFallback');
    if(!video||!fallback)return;
    try{
-    const {data,error}=await api.from('gn_home_hero_video').select('title,video_url').eq('active',true).maybeSingle();
+    const {data,error}=await api.from('gn_home_hero_video').select('title,video_url').eq('active',true).order('updated_at',{ascending:false}).order('created_at',{ascending:false}).limit(1).maybeSingle();
     if(error)throw error;
     const source=validUrl(data?.video_url);if(!source)return;
     video.src=source;video.poster=fallback.currentSrc||fallback.src;video.hidden=false;fallback.hidden=true;
