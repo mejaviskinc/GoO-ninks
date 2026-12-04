@@ -417,3 +417,56 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Remove the static hero photo; keep the admin-managed homepage video visible. */
 .gn-editorial-hero #gnHeroFallback{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+
+/* FINAL HERO CLEANUP: remove the section's duplicate background photo and show one media layer only. */
+.gn-editorial-hero{
+ background-image:none!important;
+ background-color:#171814!important;
+}
+.gn-editorial-hero .hero-inner{
+ display:block!important;
+ min-height:0!important;
+ height:auto!important;
+ overflow:visible!important;
+}
+.gn-editorial-hero #gnHeroVisual{
+ position:relative!important;
+ inset:auto!important;
+ display:block!important;
+ width:100%!important;
+ height:clamp(300px,56vw,620px)!important;
+ min-height:0!important;
+ max-height:620px!important;
+ margin:0!important;
+ overflow:hidden!important;
+ background:#171814!important;
+}
+.gn-editorial-hero #gnHeroVisual::before,
+.gn-editorial-hero #gnHeroVisual::after{display:none!important;content:none!important}
+.gn-editorial-hero #gnHeroFallback{display:none!important}
+.gn-editorial-hero #gnHomeHeroVideo{
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center center!important;
+ background:#171814!important;
+}
+.gn-editorial-hero #gnHomeHeroVideo[hidden]{display:none!important}
+.gn-editorial-hero .hero-copy.hero-copy-clean{
+ position:relative!important;
+ display:flex!important;
+ width:100%!important;
+ min-height:0!important;
+ padding:24px 20px 34px!important;
+ background:var(--cream)!important;
+}
+@media(max-width:600px){
+ .gn-editorial-hero #gnHeroVisual{height:clamp(230px,72vw,390px)!important}
+ .gn-editorial-hero .hero-copy.hero-copy-clean{padding:18px 16px 26px!important}
+}
