@@ -225,29 +225,83 @@
   async function homeReels(){
    const root=document.querySelector('#gnReelsFeed'),section=document.querySelector('#gooninks-reels');
    if(!root||!section)return;
+   const showMessage=(message)=>{root.replaceChildren();const note=put(root,'div','gn-reels-status',message);note.setAttribute('role','status')};
    try{
-    const {data,error}=await api.from('gn_home_videos').select('id,title,caption,video_url,duration_seconds').eq('status','published').order('sort_order',{ascending:true}).order('created_at',{ascending:false}).limit(30);
+    const {data,error}=await api.from('gn_home_videos')
+     .select('id,title,caption,video_url,duration_seconds')
+     .eq('status','published')
+     .order('sort_order',{ascending:true})
+     .order('created_at',{ascending:false})
+     .limit(30);
     if(error)throw error;
     const videos=(data||[]).filter(item=>validUrl(item.video_url));
     if(!videos.length){section.hidden=true;return}
-    root.replaceChildren();const cards=[];
+    section.hidden=false;root.replaceChildren();
+    const cards=[];
     videos.forEach((item,index)=>{
-     const card=put(root,'article','gn-reel-card');card.setAttribute('aria-roledescription','video');
-     const video=put(card,'video','gn-reel-video');video.src=validUrl(item.video_url);video.muted=true;video.defaultMuted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.preload=index===0?'auto':'metadata';video.setAttribute('aria-label',String(item.title||'Video GoO Ninks'));
-     const shade=put(card,'div','gn-reel-shade'),copy=put(shade,'div','gn-reel-copy');put(copy,'p','gn-reel-brand','GOO NINKS / VIDEO STORIES');put(copy,'h3','',String(item.title||'GoO Ninks'));if(item.caption)put(copy,'p','gn-reel-caption',String(item.caption));
-     const sound=put(card,'button','gn-reel-sound','Aktifkan suara');sound.type='button';sound.setAttribute('aria-label','Aktifkan suara video');sound.setAttribute('aria-pressed','false');
-     sound.addEventListener('click',()=>{video.muted=!video.muted;sound.textContent=video.muted?'Aktifkan suara':'Matikan suara';sound.setAttribute('aria-label',video.muted?'Aktifkan suara video':'Matikan suara video');sound.setAttribute('aria-pressed',String(!video.muted));if(!video.paused)video.play().catch(()=>{})});
-     cards.push({card,video});
+     const card=put(root,'article','gn-reel-card');
+     card.setAttribute('aria-roledescription','video');
+     const video=put(card,'video','gn-reel-video');
+     video.src=validUrl(item.video_url);
+     video.muted=true;video.defaultMuted=true;video.loop=true;video.autoplay=true;video.playsInline=true;
+     video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+     video.preload=index===0?'auto':'metadata';
+     video.setAttribute('aria-label',String(item.title||'Video GoO Ninks'));
+     video.setAttribute('controlslist','nodownload noplaybackrate');
+     const shade=put(card,'div','gn-reel-shade');
+     const copy=put(shade,'div','gn-reel-copy');
+     put(copy,'p','gn-reel-brand','GOO NINKS / VIDEO STORIES');
+     put(copy,'h3','',String(item.title||'GoO Ninks'));
+     if(item.caption)put(copy,'p','gn-reel-caption',String(item.caption));
+     const actions=put(card,'div','gn-reel-actions');
+     const play=put(actions,'button','gn-reel-control gn-reel-play','Jeda');
+     play.type='button';play.setAttribute('aria-label','Jeda video');play.setAttribute('aria-pressed','false');
+     play.addEventListener('click',()=>{
+      if(video.paused){video.play().then(()=>{play.textContent='Jeda';play.setAttribute('aria-label','Jeda video');play.setAttribute('aria-pressed','false')}).catch(()=>showMessage('Video belum dapat diputar. Periksa koneksi lalu muat ulang halaman.'))}
+      else{video.pause();play.textContent='Putar';play.setAttribute('aria-label','Putar video');play.setAttribute('aria-pressed','true')}
+     });
+     const sound=put(actions,'button','gn-reel-control gn-reel-sound','Suara mati');
+     sound.type='button';sound.setAttribute('aria-label','Aktifkan suara video');sound.setAttribute('aria-pressed','false');
+     sound.addEventListener('click',()=>{
+      video.muted=!video.muted;
+      sound.textContent=video.muted?'Suara mati':'Suara aktif';
+      sound.setAttribute('aria-label',video.muted?'Aktifkan suara video':'Matikan suara video');
+      sound.setAttribute('aria-pressed',String(!video.muted));
+      if(!video.paused)video.play().catch(()=>{});
+     });
+     const errorNote=put(card,'div','gn-reel-error','Video gagal dimuat. Periksa koneksi internet.');
+     errorNote.hidden=true;
+     video.addEventListener('error',()=>{errorNote.hidden=false;play.textContent='Coba lagi';play.setAttribute('aria-label','Coba putar ulang video')});
+     video.addEventListener('playing',()=>{errorNote.hidden=true;play.textContent='Jeda';play.setAttribute('aria-label','Jeda video')});
+     cards.push({card,video,play});
     });
+    const activate=(active)=>{
+     cards.forEach(item=>{
+      if(item===active){
+       item.video.play().then(()=>{item.play.textContent='Jeda';item.play.setAttribute('aria-label','Jeda video')}).catch(()=>{item.play.textContent='Putar';item.play.setAttribute('aria-label','Putar video')});
+      }else{item.video.pause();item.play.textContent='Putar';item.play.setAttribute('aria-label','Putar video')}
+     });
+    };
     if('IntersectionObserver' in window){
-     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{const item=cards.find(x=>x.card===entry.target);if(!item)return;if(entry.isIntersecting&&entry.intersectionRatio>=0.62){cards.forEach(other=>{if(other!==item)other.video.pause()});item.video.play().catch(()=>{})}else item.video.pause()}),{root,threshold:[0,0.35,0.62,0.85,1]});
+     const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+       const item=cards.find(x=>x.card===entry.target);if(!item)return;
+       if(entry.isIntersecting&&entry.intersectionRatio>=0.62)activate(item);
+       else if(!entry.isIntersecting)item.video.pause();
+      });
+     },{root,threshold:[0,0.35,0.62,0.85,1]});
      cards.forEach(item=>observer.observe(item.card));
      document.addEventListener('visibilitychange',()=>{if(document.hidden)cards.forEach(item=>item.video.pause())});
-    }else if(cards[0])cards[0].video.play().catch(()=>{});
-   }catch(error){section.hidden=true;console.warn('GoO Ninks Reels:',error.message)}
+    }else if(cards[0])activate(cards[0]);
+    if(cards[0])cards[0].video.play().catch(()=>{});
+   }catch(error){
+    console.warn('GoO Ninks Reels:',error.message);
+    section.hidden=false;
+    showMessage('Video belum dapat dimuat. Silakan muat ulang halaman beberapa saat lagi.');
+   }
   }
 
-   async function homePhotoCarousel(){
+  async function homePhotoCarousel(){
    const root=document.querySelector('#gnHomeCarousel'),track=document.querySelector('#gnHomeCarouselTrack');if(!root||!track)return;
    try{const {data,error}=await api.from('gn_home_carousel').select('id,title,image_url,sort_order').eq('active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:true}).limit(20);if(error)throw error;const photos=(data||[]).filter(p=>validUrl(p.image_url));if(!photos.length)return;
     root.hidden=false;track.replaceChildren();const slides=[];photos.forEach((p,i)=>{const s=put(track,'figure','gn-home-carousel-slide');s.setAttribute('aria-roledescription','slide');const im=put(s,'img');im.src=validUrl(p.image_url);im.alt=String(p.title||'GoO Ninks');im.loading=i?'lazy':'eager';im.decoding='async';slides.push(s)});
