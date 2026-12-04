@@ -123,3 +123,43 @@
   #gnReelsFeed .gn-reel-control{min-height:34px;padding:7px 11px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){#gnReelsFeed .gn-reel-video{scroll-behavior:auto}}
+
+
+/* Keep the trial video compact and fully inside its section. */
+#gooninks-reels .gn-reels-inner{width:100%;max-width:900px;margin-inline:auto}
+#gnReelsFeed.gn-reels-feed{
+  display:flex!important;
+  width:min(100%,560px)!important;
+  max-width:560px!important;
+  height:auto!important;
+  aspect-ratio:9/16!important;
+  max-height:none!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  border-radius:12px;
+}
+#gnReelsFeed .gn-reel-card{
+  flex:0 0 100%!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  aspect-ratio:9/16!important;
+  overflow:hidden!important;
+}
+#gnReelsFeed .gn-reel-video{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+}
+@media(max-width:700px){
+  #gnReelsFeed.gn-reels-feed{
+    width:min(100%,340px)!important;
+    max-width:340px!important;
+    aspect-ratio:9/16!important;
+  }
+  #gnReelsFeed .gn-reel-card{aspect-ratio:9/16!important}
+}
