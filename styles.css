@@ -400,7 +400,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .gn-editorial-hero .hero-inner::after{display:none!important;content:none!important}
 .gn-editorial-hero #gnHeroVisual{
  position:relative!important;display:block!important;inset:auto!important;
- width:min(100%,1200px)!important;max-width:1200px!important;
+ width:min(100%,1440px)!important;max-width:1440px!important;
  height:auto!important;min-height:0!important;max-height:none!important;
  aspect-ratio:16 / 9!important;margin:0 auto!important;padding:0!important;
  overflow:hidden!important;background:#171814!important;
@@ -428,4 +428,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .gn-editorial-hero #gnHomeHeroVideo{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
  .gn-editorial-hero .hero-copy.hero-copy-clean{padding:18px 16px 26px!important}
  .gn-editorial-hero .hero-copy-clean .hero-cta{gap:10px!important}
+}
+
+
+/* Final responsive sizing for the single homepage hero video. */
+.gn-editorial-hero #gnHeroVisual{aspect-ratio:16/9!important;width:100%!important;max-width:1440px!important;margin-inline:auto!important}
+.gn-editorial-hero #gnHomeHeroVideo{object-fit:contain!important;object-position:center!important}
+@media(max-width:600px){
+ .gn-editorial-hero #gnHeroVisual{width:100%!important;max-width:100%!important;aspect-ratio:16/9!important}
+ .gn-editorial-hero #gnHomeHeroVideo{object-fit:contain!important}
 }
