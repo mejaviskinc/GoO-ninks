@@ -377,3 +377,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 #gnHeroVisual{position:relative;min-width:0;overflow:hidden;background:#171814}#gnHeroVisual>img,#gnHeroVisual>.gn-home-hero-video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center 34%}#gnHeroVisual>.gn-home-hero-video[hidden],#gnHeroVisual>img[hidden]{display:none!important}#gnHeroVisual .hero-image-label{z-index:2;pointer-events:none}@media(max-width:800px){.hero-inner{grid-template-columns:1fr}.hero-copy{min-height:410px}.hero-visual{min-height:clamp(260px,68vw,460px)}}@media(prefers-reduced-motion:reduce){#gnHeroVisual>.gn-home-hero-video{object-fit:contain;background:#171814}}
+
+
+/* Homepage hero video must occupy the same editorial frame as the fallback image. */
+.hero-visual>.gn-home-hero-video{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:cover!important;object-position:center 34%!important;background:#292b25;
+ z-index:0!important;
+}
+.hero-visual>.gn-home-hero-video[hidden]{display:none!important}
