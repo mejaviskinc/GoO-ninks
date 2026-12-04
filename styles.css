@@ -470,3 +470,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .gn-editorial-hero #gnHeroVisual{height:clamp(230px,72vw,390px)!important}
  .gn-editorial-hero .hero-copy.hero-copy-clean{padding:18px 16px 26px!important}
 }
+
+
+/* MAIN HOMEPAGE VIDEO SIZE: centered, proportional, responsive 16:9 frame. */
+.gn-editorial-hero #gnHeroVisual{
+  width:min(100%, 1200px)!important;
+  height:auto!important;
+  aspect-ratio:16 / 9!important;
+  max-height:675px!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  background:#171814!important;
+}
+.gn-editorial-hero #gnHomeHeroVideo{
+  width:100%!important;
+  height:100%!important;
+  inset:0!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+@media(max-width:600px){
+  .gn-editorial-hero #gnHeroVisual{
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:16 / 9!important;
+    max-height:none!important;
+    min-height:0!important;
+    margin:0!important;
+  }
+  .gn-editorial-hero #gnHomeHeroVideo{
+    object-fit:cover!important;
+    object-position:center center!important;
+  }
+}
