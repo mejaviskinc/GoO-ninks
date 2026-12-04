@@ -135,6 +135,7 @@ jobs:
           node --check gn-midtrans.js
           node --check gn-tracking.js
           test -s tracking.html
+          test -s story.html
           grep -q 'gn-tracking.js' tracking.html
           grep -q 'name="promo_code"' index.html
           grep -q 'name="promo_code"' collection.html
@@ -143,7 +144,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html collection.html story-reels.html wastra.html journal.html contact.html special-price.html pages.css styles.css app.js gn-midtrans.js gn-payment-status.js payment-status.html tracking.html gn-tracking.js article.html gn-public.js gn-public.css gn-reels.css gn-product-gallery.css gn-footer-payments.css gn-payment-doku.svg gn-payment-paypal.svg storefront-plus.css gn-config.js brand-loader.css brand-loader.js logo-gooninks.svg gooninks-horizontal-logo.svg favicon.svg CNAME robots.txt sitemap.xml _site/
+          cp index.html collection.html story.html story-reels.html wastra.html journal.html contact.html special-price.html pages.css styles.css app.js gn-midtrans.js gn-payment-status.js payment-status.html tracking.html gn-tracking.js article.html gn-public.js gn-public.css gn-reels.css gn-product-gallery.css gn-footer-payments.css gn-payment-doku.svg gn-payment-paypal.svg storefront-plus.css gn-config.js brand-loader.css brand-loader.js logo-gooninks.svg gooninks-horizontal-logo.svg favicon.svg CNAME robots.txt sitemap.xml _site/
           mkdir -p _site/assets
           # Preserve direct product image URLs but do not publish the retired
           # lookbook's gallery page, metadata or UI assets.
