@@ -224,80 +224,49 @@
  }
   async function homeHeroVideo(){
    const video=document.querySelector('#gnHomeHeroVideo');
-   if(!video)return;
+   const frame=document.querySelector('#gnHeroVisual');
+   if(!video||!frame)return;
+   const fallback='https://etahuzvozoomklsqepyt.supabase.co/storage/v1/object/public/gooninks-hero-video/hero/b5e0ed24-064d-4152-82c5-185b1a8ec2f7.mp4';
    const reveal=()=>{video.hidden=false;video.removeAttribute('hidden')};
-   const showNoVideo=()=>{
+   const play=()=>{const result=video.play();if(result&&typeof result.catch==='function')result.catch(()=>{});};
+   const setSource=(source)=>{
     video.pause();
-    video.removeAttribute('src');
-    video.hidden=true;
-    video.setAttribute('hidden','');
+    video.muted=true;video.defaultMuted=true;video.loop=true;
+    video.autoplay=true;video.playsInline=true;video.controls=false;
+    video.setAttribute('muted','');video.setAttribute('autoplay','');
+    video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+    video.preload='auto';
+    reveal();
+    video.src=source;
+    video.load();
+    play();
    };
+   let fallbackUsed=false;
+   video.addEventListener('error',()=>{
+    console.warn('GoO Ninks homepage hero video failed:',video.error?.code||'unknown');
+    if(!fallbackUsed&&video.currentSrc!==fallback){
+     fallbackUsed=true;setSource(fallback);
+    }
+   });
+   video.addEventListener('loadeddata',reveal);
+   video.addEventListener('canplay',reveal);
    try{
-    /* The admin writes one canonical row (id=1). Keep this query aligned with that contract. */
     const {data,error}=await api.from('gn_home_hero_video')
      .select('id,title,video_url,active')
-     .eq('id',1)
-     .eq('active',true)
-     .maybeSingle();
+     .eq('id',1).eq('active',true).maybeSingle();
     if(error)throw error;
-    const source=validUrl(data?.video_url);
-    if(!source){showNoVideo();return}
-    const reduceMotion=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
-    video.pause();
-    video.muted=true;
-    video.defaultMuted=true;
-    video.loop=true;
-    video.playsInline=true;
-    video.controls=false;
-    video.setAttribute('muted','');
-    video.setAttribute('playsinline','');
-    video.setAttribute('webkit-playsinline','');
-    video.preload=reduceMotion?'metadata':'auto';
-    video.addEventListener('loadedmetadata',reveal,{once:true});
-    video.addEventListener('loadeddata',()=>{
-     reveal();
-     if(!reduceMotion)video.play().catch(()=>{video.controls=true});
-    },{once:true});
-    video.addEventListener('canplay',reveal,{once:true});
-    video.addEventListener('error',()=>{
-     console.warn('GoO Ninks homepage hero video: file failed to load',video.error?.code||'unknown');
-     showNoVideo();
-    },{once:true});
-    video.src=source;
-    reveal();
-    video.load();
-    if(video.readyState>=2){
-     reveal();
-     if(!reduceMotion)video.play().catch(()=>{video.controls=true});
-    }else if(reduceMotion){
-     video.controls=true;
-    }else{
-     /* Keep the media visible while the browser fetches/decodes the first frame. */
-     video.play().catch(()=>{video.controls=true});
-    }
-    document.addEventListener('visibilitychange',()=>{
-     if(document.hidden)video.pause();
-     else if(!video.hidden&&!reduceMotion)video.play().catch(()=>{video.controls=true});
-    });
+    const source=validUrl(data?.video_url)||fallback;
+    setSource(source);
    }catch(error){
-    /* Keep the current approved public hero asset visible if the settings API is temporarily unavailable. */
-    const fallback=validUrl('https://etahuzvozoomklsqepyt.supabase.co/storage/v1/object/public/gooninks-hero-video/hero/b5e0ed24-064d-4152-82c5-185b1a8ec2f7.mp4');
-    console.warn('GoO Ninks homepage hero video settings could not be loaded; using the current public asset.',error.message);
-    if(!fallback){showNoVideo();return}
-    video.pause();
-    video.muted=true;
-    video.defaultMuted=true;
-    video.loop=true;
-    video.playsInline=true;
-    video.controls=false;
-    video.preload='auto';
-    video.src=fallback;
-    reveal();
-    video.load();
-    video.play().catch(()=>{});
+    console.warn('GoO Ninks hero settings unavailable; using the last approved public video:',error.message);
+    setSource(fallback);
    }
+   document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)video.pause();
+    else if(!video.hidden)play();
+   });
   }
-async function homeReels(){
+ async function homeReels(){
    const root=document.querySelector('#gnReelsFeed'),section=document.querySelector('#gooninks-reels');
    if(!root||!section)return;
    const showMessage=(message)=>{root.replaceChildren();const note=put(root,'div','gn-reels-status',message);note.setAttribute('role','status')};
