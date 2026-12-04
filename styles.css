@@ -438,3 +438,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .gn-editorial-hero #gnHeroVisual{width:100%!important;max-width:100%!important;aspect-ratio:16/9!important}
  .gn-editorial-hero #gnHomeHeroVideo{object-fit:contain!important}
 }
+
+
+/* Native-ratio hero: frame follows the actual video dimensions, avoiding side bars and crop. */
+.gn-editorial-hero #gnHeroVisual{
+ height:auto!important;min-height:0!important;max-height:78svh!important;
+ overflow:hidden!important;background:transparent!important;
+}
+.gn-editorial-hero #gnHomeHeroVideo{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;background:transparent!important;
+}
+@media(max-width:600px){
+ .gn-editorial-hero #gnHeroVisual{max-height:72svh!important}
+ .gn-editorial-hero #gnHomeHeroVideo{object-fit:contain!important}
+}
