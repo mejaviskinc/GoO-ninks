@@ -291,11 +291,7 @@
      cards.push({card,video,play});
     });
     const activate=(active)=>{
-     cards.forEach(item=>{
-      if(item===active){
-       item.video.play().then(()=>{item.play.textContent='Jeda';item.play.setAttribute('aria-label','Jeda video')}).catch(()=>{item.play.textContent='Putar';item.play.setAttribute('aria-label','Putar video')});
-      }else{item.video.pause();item.play.textContent='Putar';item.play.setAttribute('aria-label','Putar video')}
-     });
+     active.video.play().then(()=>{active.play.textContent='Jeda';active.play.setAttribute('aria-label','Jeda video')}).catch(()=>{active.play.textContent='Putar';active.play.setAttribute('aria-label','Putar video')});
     };
     if('IntersectionObserver' in window){
      const observer=new IntersectionObserver(entries=>{
