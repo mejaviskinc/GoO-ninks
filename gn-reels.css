@@ -163,3 +163,47 @@
   }
   #gnReelsFeed .gn-reel-card{aspect-ratio:9/16!important}
 }
+
+
+/* FINAL OVERRIDE · compact trial video sizing · 2026-12-05 */
+#gooninks-reels,
+#gooninks-reels .gn-reels-inner,
+#gnReelsFeed.gn-reels-feed,
+#gnReelsFeed .gn-reel-card{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
+#gooninks-reels{overflow:hidden!important}
+#gooninks-reels .gn-reels-inner{width:100%!important;max-width:900px!important}
+#gnReelsFeed.gn-reels-feed{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  width:min(340px,100%)!important;max-width:340px!important;
+  height:auto!important;max-height:none!important;min-height:0!important;
+  aspect-ratio:9/16!important;margin:0 auto!important;padding:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+}
+#gnReelsFeed .gn-reel-card{
+  position:relative!important;flex:0 0 100%!important;
+  width:100%!important;max-width:100%!important;
+  height:100%!important;min-height:0!important;
+  aspect-ratio:9/16!important;overflow:hidden!important;
+}
+#gnReelsFeed .gn-reel-video{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#gnReelsFeed .gn-reel-shade{box-sizing:border-box!important;inset:0!important;padding:18px!important;overflow:hidden!important}
+#gnReelsFeed .gn-reel-copy{width:100%!important;max-width:100%!important;min-width:0!important}
+#gnReelsFeed .gn-reel-copy h3{font-size:clamp(15px,2.1vw,22px)!important;line-height:1.15!important;overflow-wrap:anywhere}
+#gnReelsFeed .gn-reel-caption{font-size:clamp(10px,1.05vw,12px)!important;line-height:1.45!important;max-width:100%!important}
+#gnReelsFeed .gn-reel-actions{right:8px!important;top:8px!important;max-width:calc(100% - 16px)!important;gap:5px!important}
+#gnReelsFeed .gn-reel-control{min-width:0!important;min-height:30px!important;padding:6px 8px!important;font-size:9px!important;white-space:nowrap}
+@media(max-width:700px){
+  #gnReelsFeed.gn-reels-feed{width:min(120px,100%)!important;max-width:120px!important;aspect-ratio:9/16!important}
+  #gnReelsFeed .gn-reel-shade{padding:8px!important}
+  #gnReelsFeed .gn-reel-brand{font-size:6px!important;letter-spacing:.1em!important;margin-bottom:4px!important}
+  #gnReelsFeed .gn-reel-copy h3{font-size:10px!important;line-height:1.12!important;margin-bottom:4px!important}
+  #gnReelsFeed .gn-reel-caption{font-size:7px!important;line-height:1.3!important}
+  #gnReelsFeed .gn-reel-actions{right:4px!important;top:4px!important;left:4px!important;max-width:none!important;justify-content:flex-end;gap:3px!important}
+  #gnReelsFeed .gn-reel-control{min-height:22px!important;padding:4px 5px!important;font-size:6px!important}
+  #gnReelsFeed .gn-reel-error{left:4px!important;right:4px!important;top:32px!important;padding:5px!important;font-size:7px!important}
+}
