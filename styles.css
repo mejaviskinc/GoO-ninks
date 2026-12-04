@@ -413,3 +413,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .gn-editorial-hero .hero-copy.hero-copy-clean{padding:18px 16px 28px!important}
  .gn-editorial-hero .hero-copy-clean .hero-cta{gap:10px!important}
 }
+
+
+/* Remove the static hero photo; keep the admin-managed homepage video visible. */
+.gn-editorial-hero #gnHeroFallback{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
