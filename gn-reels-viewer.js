@@ -71,7 +71,7 @@ ready(()=>{
   card.dataset.viewerBound='1';
   card.setAttribute('role','button');card.setAttribute('tabindex','0');
   card.setAttribute('aria-label','Buka video '+(card.querySelector('h3')?.textContent||'GoO Ninks'));
-  const launch=()=>{const index=Array.from(feed.querySelectorAll('.gn-reel-card')).indexOf(card);if(index>=0)open(index)};
+  const launch=()=>{const index=Array.from(feed.querySelectorAll('.gn-reel-card')).indexOf(card);const item=cards()[index];if(item)location.href='/story-reels.html#reel-'+encodeURIComponent(item.id)};
   card.addEventListener('click',e=>{
    if(e.target.closest('button'))return;
    e.preventDefault();e.stopPropagation();launch();
