@@ -332,3 +332,12 @@ body.gn-reel-viewer-open{overflow:hidden!important}.gn-reel-viewer[hidden]{displ
   #gooninks-reels #gnReelsFeed .gn-reel-caption{font-size:10px!important}
   #gooninks-reels #gnReelsFeed .gn-reel-control{font-size:8px!important;min-height:26px!important}
 }
+
+
+/* Continuous, seamless homepage Reels marquee */
+#gooninks-reels #gnReelsFeed.gn-reels-auto-loop{
+  overflow-x:auto!important;scroll-snap-type:none!important;
+  scroll-behavior:auto!important;scrollbar-width:none!important;
+}
+#gooninks-reels #gnReelsFeed.gn-reels-auto-loop::-webkit-scrollbar{display:none!important}
+#gooninks-reels #gnReelsFeed .gn-reel-card[data-loop-clone="true"]{pointer-events:auto}
