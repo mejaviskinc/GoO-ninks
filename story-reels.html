@@ -33,7 +33,7 @@ body{margin:0;min-height:100%;background:#10100e}
 .story-nav a{color:#eee9df;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.04em;opacity:.82}
 .story-nav a:hover,.story-nav a[aria-current=page]{opacity:1;color:#d9c7a4}
 #storyFeed{width:100%;margin:0}
-.story-slide{position:relative;flex:0 0 100%;width:100%;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;background:#090909;isolation:isolate}
+.story-slide{position:relative;flex:0 0 100%;width:100%;height:100svh;min-height:100svh;overflow:hidden;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;background:#090909;isolation:isolate}
 .story-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090909}
 .story-slide:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 24%,transparent 55%,rgba(0,0,0,.66))}
 .story-meta{position:absolute;z-index:3;left:clamp(20px,6vw,90px);right:100px;bottom:max(34px,env(safe-area-inset-bottom));max-width:650px;text-shadow:0 2px 16px #0008}
@@ -62,7 +62,7 @@ body{margin:0;min-height:100%;background:#10100e}
  .story-brand img{width:142px;height:28px}
  .story-nav{gap:20px;margin-top:7px;padding-bottom:2px}
  .story-nav a{font-size:11px}
- .story-slide{min-height:480px}
+ .story-slide{min-height:100svh}
  .story-video{object-fit:contain}
  .story-meta{left:18px;right:76px;bottom:max(28px,env(safe-area-inset-bottom))}
  .story-meta h1{font-size:clamp(25px,7vw,36px)}
