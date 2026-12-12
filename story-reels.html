@@ -20,7 +20,10 @@
 <style>
 :root{color-scheme:dark;font-family:'DM Sans',sans-serif;background:#10100e;color:#fff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory;background:#10100e}
+html{scroll-behavior:smooth;background:#10100e}
+body{overflow:hidden}
+#storyFeed{display:flex;flex-flow:row nowrap;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+#storyFeed::-webkit-scrollbar{display:none}
 body{margin:0;min-height:100%;background:#10100e}
 .story-topbar{position:fixed;z-index:20;inset:0 0 auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px clamp(16px,4vw,56px);background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);pointer-events:none}
 .story-brand,.story-nav{pointer-events:auto}
@@ -30,7 +33,7 @@ body{margin:0;min-height:100%;background:#10100e}
 .story-nav a{color:#eee9df;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.04em;opacity:.82}
 .story-nav a:hover,.story-nav a[aria-current=page]{opacity:1;color:#d9c7a4}
 #storyFeed{width:100%;margin:0}
-.story-slide{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;background:#090909;isolation:isolate}
+.story-slide{position:relative;flex:0 0 100%;width:100%;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;background:#090909;isolation:isolate}
 .story-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090909}
 .story-slide:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 24%,transparent 55%,rgba(0,0,0,.66))}
 .story-meta{position:absolute;z-index:3;left:clamp(20px,6vw,90px);right:100px;bottom:max(34px,env(safe-area-inset-bottom));max-width:650px;text-shadow:0 2px 16px #0008}
@@ -48,8 +51,12 @@ body{margin:0;min-height:100%;background:#10100e}
 .story-status{min-height:100svh;display:grid;place-items:center;padding:30px;text-align:center;color:#ded8ca;line-height:1.7;scroll-snap-align:start}
 .story-status p{max-width:460px}
 .story-status a{color:#e2cfaa}
-.story-progress{position:fixed;z-index:15;right:0;top:0;width:3px;height:100svh;background:#ffffff18;pointer-events:none}
-.story-progress span{display:block;width:100%;height:0;background:#d9c7a4;transition:height .12s linear}
+.story-progress{position:fixed;z-index:15;left:0;top:0;width:100%;height:3px;background:#ffffff18;pointer-events:none}
+.story-progress span{display:block;width:0;height:100%;background:#d9c7a4;transition:width .12s linear}
+.story-slider-controls{position:fixed;z-index:12;inset:50% 16px auto;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.story-slider-controls button{pointer-events:auto;width:44px;height:44px;border:1px solid #ffffff80;border-radius:50%;background:#1119;color:#fff;font-size:25px;line-height:1;cursor:pointer;backdrop-filter:blur(12px);display:grid;place-items:center}
+.story-slider-controls button:disabled{opacity:.25;cursor:default}
+.story-slider-controls button:focus-visible{outline:2px solid #e2cfaa;outline-offset:3px}
 @media(max-width:700px){
  .story-topbar{min-height:64px;display:block;padding:10px 14px 8px;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.2))}
  .story-brand img{width:142px;height:28px}
@@ -78,11 +85,12 @@ body{margin:0;min-height:100%;background:#10100e}
 <main id="storyFeed" aria-label="Video Story GoO Ninks">
 <div class="story-status" role="status"><p>Memuat Story GoO Ninks…</p></div>
 </main>
+<div class="story-slider-controls" aria-label="Navigasi slide Story"><button id="storyPrev" type="button" aria-label="Video sebelumnya">‹</button><button id="storyNext" type="button" aria-label="Video berikutnya">›</button></div>
 <div class="story-progress" aria-hidden="true"><span id="storyProgress"></span></div>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
  'use strict';
- const feed=document.getElementById('storyFeed'),progress=document.getElementById('storyProgress');
+ const feed=document.getElementById('storyFeed'),progress=document.getElementById('storyProgress'),prev=document.getElementById('storyPrev'),next=document.getElementById('storyNext');
  const cfg=window.GN_CONFIG;
  const validUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}};
  const fmt=value=>Number(value||0).toLocaleString('id-ID');
@@ -138,10 +146,14 @@ window.addEventListener('DOMContentLoaded',()=>{
   slides[0]?.video.play().catch(()=>{});
   recordView(slides[0],slides[0].viewNode);
   const hash=decodeURIComponent(location.hash.replace(/^#reel-/,''));
-  if(hash){const index=slides.findIndex(slide=>slide.id===hash);if(index>=0)slides[index].section.scrollIntoView()}
+  if(hash){const index=slides.findIndex(slide=>slide.id===hash);if(index>=0)feed.scrollTo({left:index*feed.clientWidth,behavior:'instant'})}
  };
- const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.height=(max>0?Math.min(100,scrollY/max*100):0)+'%';};
- window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);render().then(updateProgress);
+ const updateProgress=()=>{const max=feed.scrollWidth-feed.clientWidth;const value=max>0?Math.min(100,feed.scrollLeft/max*100):0;progress.style.width=value+'%';const index=Math.round(feed.scrollLeft/Math.max(1,feed.clientWidth));if(prev)prev.disabled=index<=0;if(next)next.disabled=index>=slides.length-1;};
+ const goToSlide=direction=>{const index=Math.round(feed.scrollLeft/Math.max(1,feed.clientWidth));const target=Math.max(0,Math.min(slides.length-1,index+direction));feed.scrollTo({left:target*feed.clientWidth,behavior:'smooth'});};
+ prev?.addEventListener('click',()=>goToSlide(-1));next?.addEventListener('click',()=>goToSlide(1));
+ feed.addEventListener('scroll',updateProgress,{passive:true});
+ window.addEventListener('keydown',event=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(event.key==='ArrowRight'){event.preventDefault();goToSlide(1)}if(event.key==='ArrowLeft'){event.preventDefault();goToSlide(-1)}});
+ window.addEventListener('resize',updateProgress);render().then(updateProgress);
 });
 </script>
 </body>
