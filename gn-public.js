@@ -361,15 +361,22 @@
      active.video.play().then(()=>{active.play.textContent='Jeda';active.play.setAttribute('aria-label','Jeda video')}).catch(()=>{active.play.textContent='Putar';active.play.setAttribute('aria-label','Putar video')});
     };
     if('IntersectionObserver' in window){
-     const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-       const item=allCards.find(x=>x.card===entry.target);if(!item)return;
-       if(entry.isIntersecting&&entry.intersectionRatio>=0.62)activate(item);
-       else if(!entry.isIntersecting){item.video.pause();item.play.textContent='Putar';item.play.setAttribute('aria-label','Putar video');}
+     const syncActive=()=>{
+      const bounds=root.getBoundingClientRect();let active=null,best=-1;
+      allCards.forEach(item=>{
+       const rect=item.card.getBoundingClientRect();
+       const visible=Math.max(0,Math.min(rect.right,bounds.right)-Math.max(rect.left,bounds.left));
+       const ratio=visible/Math.max(1,rect.width);
+       const centerDistance=Math.abs((rect.left+rect.right)/2-(bounds.left+bounds.right)/2);
+       const score=ratio-centerDistance/Math.max(1,bounds.width)*0.001;
+       if(ratio>=0.62&&score>best){active=item;best=score;}
       });
-     },{root,rootMargin:'0px 220px 0px 220px',threshold:[0,0.35,0.62,0.85,1]});
+      allCards.forEach(item=>{if(item===active)activate(item);else item.video.pause();});
+     };
+     const observer=new IntersectionObserver(()=>syncActive(),{root,threshold:[0,0.35,0.62,0.85,1]});
      allCards.forEach(item=>observer.observe(item.card));
-     document.addEventListener('visibilitychange',()=>{if(document.hidden)allCards.forEach(item=>item.video.pause())});
+     document.addEventListener('visibilitychange',()=>{if(document.hidden)allCards.forEach(item=>item.video.pause());else syncActive()});
+     window.addEventListener('resize',syncActive,{passive:true});
     }else if(cards[0])activate(cards[0]);
    }catch(error){
     console.warn('GoO Ninks Reels:',error.message);
