@@ -290,10 +290,10 @@
       card.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.target.closest('button')){event.preventDefault();openStory()}});
      card.setAttribute('aria-roledescription','video');
      const video=put(card,'video','gn-reel-video');
-     video.src=validUrl(item.video_url);
-     video.muted=true;video.defaultMuted=true;video.loop=true;video.autoplay=true;video.playsInline=true;
+     video.dataset.src=validUrl(item.video_url);
+     video.muted=true;video.defaultMuted=true;video.loop=true;video.autoplay=false;video.playsInline=true;
      video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-     video.preload=index===0?'auto':'metadata';
+     video.preload='none';
      video.setAttribute('aria-label',String(item.title||'Video GoO Ninks'));
      video.setAttribute('controlslist','nodownload noplaybackrate');
      const shade=put(card,'div','gn-reel-shade');
@@ -327,7 +327,7 @@
     const loopCopies=cards.map(({card})=>{
      const clone=card.cloneNode(true);clone.dataset.loopClone='true';
      const cloneVideo=clone.querySelector('video'),clonePlay=clone.querySelector('.gn-reel-play'),cloneSound=clone.querySelector('.gn-reel-sound');
-     if(cloneVideo){cloneVideo.muted=true;cloneVideo.defaultMuted=true;cloneVideo.loop=true;cloneVideo.autoplay=true;cloneVideo.playsInline=true;cloneVideo.play().catch(()=>{});}
+     if(cloneVideo){cloneVideo.muted=true;cloneVideo.defaultMuted=true;cloneVideo.loop=true;cloneVideo.autoplay=false;cloneVideo.playsInline=true;cloneVideo.preload='none';}
      clone.addEventListener('click',event=>{if(event.target.closest('button'))return;window.location.href='/story-reels.html#reel-'+encodeURIComponent(clone.dataset.reelId||'')});
      clone.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.target.closest('button')){event.preventDefault();window.location.href='/story-reels.html#reel-'+encodeURIComponent(clone.dataset.reelId||'')}});
      if(clonePlay&&cloneVideo)clonePlay.addEventListener('click',()=>{if(cloneVideo.paused){cloneVideo.play().then(()=>{clonePlay.textContent='Jeda';clonePlay.setAttribute('aria-label','Jeda video')}).catch(()=>{})}else{cloneVideo.pause();clonePlay.textContent='Putar';clonePlay.setAttribute('aria-label','Putar video')}});
@@ -352,23 +352,25 @@
      root.addEventListener('touchend',()=>{setTimeout(()=>{paused=false},1200)},{passive:true});
      root.addEventListener('focusin',()=>{paused=true});
      root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget))paused=false});
-     document.addEventListener('visibilitychange',()=>{if(document.hidden)loopCopies.forEach(card=>card.querySelector('video')?.pause());else loopCopies.forEach(card=>card.querySelector('video')?.play().catch(()=>{}))});
+     document.addEventListener('visibilitychange',()=>{if(document.hidden)loopCopies.forEach(card=>card.querySelector('video')?.pause())});
     }
+    const loopCards=loopCopies.map(card=>({card,video:card.querySelector('video'),play:card.querySelector('.gn-reel-play')}));
+    const allCards=[...cards,...loopCards];
     const activate=(active)=>{
+     if(!active.video.getAttribute('src')){active.video.src=active.video.dataset.src||'';active.video.load();}
      active.video.play().then(()=>{active.play.textContent='Jeda';active.play.setAttribute('aria-label','Jeda video')}).catch(()=>{active.play.textContent='Putar';active.play.setAttribute('aria-label','Putar video')});
     };
     if('IntersectionObserver' in window){
      const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
-       const item=cards.find(x=>x.card===entry.target);if(!item)return;
+       const item=allCards.find(x=>x.card===entry.target);if(!item)return;
        if(entry.isIntersecting&&entry.intersectionRatio>=0.62)activate(item);
-       else if(!entry.isIntersecting)item.video.pause();
+       else if(!entry.isIntersecting){item.video.pause();item.play.textContent='Putar';item.play.setAttribute('aria-label','Putar video');}
       });
-     },{root,threshold:[0,0.35,0.62,0.85,1]});
-     cards.forEach(item=>observer.observe(item.card));
-     document.addEventListener('visibilitychange',()=>{if(document.hidden)cards.forEach(item=>item.video.pause())});
+     },{root,rootMargin:'0px 220px 0px 220px',threshold:[0,0.35,0.62,0.85,1]});
+     allCards.forEach(item=>observer.observe(item.card));
+     document.addEventListener('visibilitychange',()=>{if(document.hidden)allCards.forEach(item=>item.video.pause())});
     }else if(cards[0])activate(cards[0]);
-    if(cards[0])cards[0].video.play().catch(()=>{});
    }catch(error){
     console.warn('GoO Ninks Reels:',error.message);
     section.hidden=false;
