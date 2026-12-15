@@ -167,10 +167,11 @@
   if(typeof PRODUCTS!=='undefined'){
    const known=new Set(PRODUCTS.map(p=>p.id));
    products.forEach(row=>{
-    if(!row?.sku||known.has(row.sku))return;
+    const catalogId=row?.catalog_id||row?.sku;
+    if(!row?.sku||known.has(catalogId)||known.has(row.sku))return;
     const index=PRODUCTS.length;
-    PRODUCTS.push({id:row.sku,name:row.product_name||row.sku,price:Number(row.price)||0,i:index,look:'01',visible:false});
-    known.add(row.sku);
+    PRODUCTS.push({id:catalogId,name:row.product_name||row.sku,price:Number(row.price)||0,i:index,look:'01',visible:false});
+    known.add(catalogId);known.add(row.sku);
    });
    let cartSkuChanged=false;PRODUCTS.forEach(p=>{const oldSku=p.id;const r=products.find(x=>x.catalog_id===oldSku);if(r){p.id=r.sku;p.name=r.product_name;p.price=r.price;p.stock=r.stock;p.visible=Boolean(r.visible&&!r.archived&&(r.stock===null||Number(r.stock)>=1));p.image_url=validUrl(r.image_url);p.category=r.category;p.preorder=r.preorder;p.preorder_lead_days=r.preorder_lead_days;if(oldSku!==r.sku){cart.forEach(item=>{if(item.id===oldSku){item.id=r.sku;cartSkuChanged=true}})}}else p.visible=false});if(cartSkuChanged)persist();window.GN_INVENTORY_READY=true;if(typeof renderProducts==='function')renderProducts();if(typeof window.GN_SYNC_CART_STOCK==='function')window.GN_SYNC_CART_STOCK();else if(typeof renderCart==='function')renderCart();
    const routeId=window.GN_PRODUCT_PAGE_ID||new URLSearchParams(location.search).get('product');
