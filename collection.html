@@ -25,6 +25,27 @@
 <script defer="" src="gn-payment.js?v=20261215-doku-paypal"></script>
 <link href="/favicon.svg?v=3" rel="icon" type="image/svg+xml"/><link href="/brand-loader.css" rel="stylesheet"/><link as="image" href="/logo-gooninks.svg" rel="preload" type="image/svg+xml"/><script defer="" src="/brand-loader.js"></script><link href="pages.css?v=20261101-premium2" rel="stylesheet"/><link rel="stylesheet" href="storefront-plus.css?v=20261101-features1"/><link rel="stylesheet" href="/gn-footer-payments.css?v=20261112-brandmarks2"/>
 <link rel="stylesheet" href="gn-product-gallery.css?v=20261215-control-spacing1"/>
+<style id="gn-payment-choice-collection">
+#gnPaymentChoice[hidden],#paymentArea[hidden],#gnPaymentChoiceNotice[hidden]{display:none!important}
+#gnPaymentChoice{box-sizing:border-box;width:100%;margin:18px 0 22px;padding:18px 0 4px;border-top:1px solid #ded8cc;color:#282723;font-family:'DM Sans',Arial,sans-serif}
+#gnPaymentChoice *{box-sizing:border-box}
+#gnPaymentChoice .gn-payment-choice-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 17px}
+#gnPaymentChoice .gn-payment-choice-heading{flex:1;min-width:0}
+#gnPaymentChoice .gn-payment-choice-title{display:block;margin:0;font-size:17px;line-height:1.45;font-weight:700}
+#gnPaymentChoice .gn-payment-choice-subtitle{margin:7px 0 0;font-size:12px;line-height:1.6;color:#817b70}
+#gnPaymentChoice .gn-payment-choice-close{flex:0 0 34px;width:34px;height:34px;border:1px solid #d8d1c6;border-radius:4px;background:#fff;font-size:22px;cursor:pointer}
+#gnPaymentChoice .gn-payment-choice-buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;width:100%}
+#gnPaymentChoice .gn-payment-choice-button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:13px;width:100%;min-height:78px;padding:14px 15px;border:1px solid #d9d1c6;border-radius:6px;background:#fff;color:#262521;text-align:left;cursor:pointer;font:14px 'DM Sans',Arial,sans-serif}
+#gnPaymentChoice .gn-choice-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:5px;border:1px solid #e9e2d8;border-radius:10px}
+#gnPaymentChoice .gn-choice-icon img{width:100%;height:100%;max-width:32px;max-height:32px;object-fit:contain}
+#gnPaymentChoice .gn-choice-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+#gnPaymentChoice .gn-choice-name{font-size:14px;font-weight:700}
+#gnPaymentChoice .gn-choice-description{font-size:11px;line-height:1.45;color:#817b70;overflow-wrap:anywhere}
+#gnPaymentChoice .gn-choice-arrow{font-size:24px;color:#746650}
+#gnPaymentChoice .gn-choice-coming{padding:6px 8px;border:1px solid #d9c9ac;border-radius:50px;background:#f6f2e9;color:#7c6646;font-size:10px;font-weight:700;white-space:nowrap}
+#gnPaymentChoice .gn-payment-choice-notice{margin:12px 0 0;padding:13px 14px;border:1px solid #dccfb8;border-radius:5px;background:#faf6ee;color:#6b573f;font-size:12px;line-height:1.65}
+@media(max-width:380px){#gnPaymentChoice .gn-payment-choice-button{grid-template-columns:32px minmax(0,1fr) auto;gap:9px;padding:12px 10px}#gnPaymentChoice .gn-choice-icon{width:32px;height:32px}#gnPaymentChoice .gn-choice-name{font-size:13px}#gnPaymentChoice .gn-choice-description{font-size:10px}}
+</style>
 </head>
 <body data-page="collection">
 <div aria-label="Memuat GoO Ninks" class="gn-boot-loader" id="gnBootLoader" role="status"><div class="gn-boot-content"><img alt="" class="gn-boot-logo" decoding="async" height="214" src="/logo-gooninks.svg" width="330"/><div class="gn-boot-caption">CRAFTED IN YOGYAKARTA</div><div aria-hidden="true" class="gn-boot-progress"><span></span></div></div></div>
@@ -91,7 +112,23 @@
   <div class="gn-pay-bottom"><p class="gn-footer-payment-note" data-i18n="footerPayNote">Metode yang dapat dipilih mengikuti aktivasi merchant dan ketersediaan di halaman pembayaran. Ongkos kirim dikonfirmasi secara terpisah.</p><div class="gn-pay-processor"><img src="/gn-payment-doku.svg" width="22" height="22" loading="lazy" decoding="async" alt="Logo DOKU"/><span data-i18n="footerPayLocalBy">Melalui DOKU Checkout</span></div></div>
 </section><small>© <span id="year">2026</span> GoO Ninks. Yogyakarta, Indonesia.</small></footer>
 <div class="overlay" hidden="" id="overlay"></div>
-<aside aria-hidden="true" aria-labelledby="cartTitle" aria-modal="true" class="cart-panel" id="cartPanel" role="dialog" tabindex="-1"><div class="panel-head"><h2 data-i18n="bagTitle" id="cartTitle">Tas Belanja</h2><button aria-label="Tutup" class="close-btn" id="closeCart" type="button">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="subtotal"><span data-i18n="subtotal">Subtotal (estimasi)</span><b id="cartTotal">Rp0</b></div><p data-i18n="cartNote">Isi data penerima lengkap sebelum pembayaran. Ongkos kirim dikonfirmasi terpisah oleh admin.</p><button class="primary-btn checkout-btn" data-i18n="checkout" id="checkoutBtn" type="button">Lanjutkan ke WhatsApp ↗</button><section aria-label="Pembayaran online" class="gn-payment-section" id="paymentArea">
+<aside aria-hidden="true" aria-labelledby="cartTitle" aria-modal="true" class="cart-panel" id="cartPanel" role="dialog" tabindex="-1"><div class="panel-head"><h2 data-i18n="bagTitle" id="cartTitle">Tas Belanja</h2><button aria-label="Tutup" class="close-btn" id="closeCart" type="button">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="subtotal"><span data-i18n="subtotal">Subtotal (estimasi)</span><b id="cartTotal">Rp0</b></div><p data-i18n="cartNote">Isi data penerima lengkap sebelum pembayaran. Ongkos kirim dikonfirmasi terpisah oleh admin.</p><button class="primary-btn checkout-btn" data-i18n="checkout" id="checkoutBtn" type="button">Lanjutkan ke WhatsApp ↗</button><section class="gn-payment-choice" id="gnPaymentChoice" hidden aria-labelledby="gnPaymentChoiceTitle">
+  <div class="gn-payment-choice-header"><div class="gn-payment-choice-heading">
+    <h3 class="gn-payment-choice-title" id="gnPaymentChoiceTitle">Pilih Metode Pembayaran</h3>
+    <p class="gn-payment-choice-subtitle" id="gnPaymentChoiceSubtitle">Pilih wilayah pembayaran untuk melanjutkan pesanan.</p>
+  </div><button class="gn-payment-choice-close" id="gnPaymentChoiceClose" type="button" aria-label="Tutup pilihan pembayaran"><span aria-hidden="true">×</span></button></div>
+  <div class="gn-payment-choice-buttons" role="group" aria-label="Wilayah pembayaran">
+    <button class="gn-payment-choice-button" id="gnPaymentLocal" type="button">
+      <span class="gn-choice-icon gn-choice-local" aria-hidden="true"><img src="/gn-payment-doku.svg" alt="" width="32" height="32" loading="lazy" decoding="async"/></span>
+      <span class="gn-choice-copy"><span class="gn-choice-name" id="gnPaymentLocalTitle">Pembayaran Lokal</span><span class="gn-choice-description" id="gnPaymentLocalDesc">Indonesia · melalui DOKU</span></span><span class="gn-choice-arrow" aria-hidden="true">›</span>
+    </button>
+    <button class="gn-payment-choice-button" id="gnPaymentIntl" type="button" aria-describedby="gnPaymentIntlDesc gnPaymentIntlSoon">
+      <span class="gn-choice-icon gn-choice-paypal" aria-hidden="true"><img src="/gn-payment-paypal.svg" alt="" width="32" height="32" loading="lazy" decoding="async"/></span>
+      <span class="gn-choice-copy"><span class="gn-choice-name" id="gnPaymentIntlTitle">Pembayaran Internasional</span><span class="gn-choice-description" id="gnPaymentIntlDesc">PayPal · untuk pembeli luar negeri</span></span><span class="gn-choice-coming" id="gnPaymentIntlSoon">Belum aktif</span>
+    </button>
+  </div><p class="gn-payment-choice-notice" id="gnPaymentChoiceNotice" role="status" hidden></p>
+</section>
+<section aria-label="Pembayaran online" class="gn-payment-section" id="paymentArea">
 <div class="gn-payment-head"><strong data-i18n="payOnline">Bayar online · DOKU</strong><small id="paymentMode">Menunggu aktivasi</small></div>
 <p class="gn-payment-explain" data-i18n="payExplain">Harga produk dapat dibayar melalui DOKU. <strong>Ongkos kirim belum termasuk</strong> dan akan dikonfirmasi terpisah oleh admin.</p>
 <form hidden="" id="paymentForm">
