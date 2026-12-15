@@ -147,6 +147,37 @@ jobs:
           mkdir -p _site
           cp index.html collection.html story.html story-reels.html wastra.html journal.html contact.html special-price.html pages.css styles.css app.js gn-midtrans.js gn-payment-status.js payment-status.html tracking.html gn-tracking.js article.html gn-public.js gn-public.css gn-reels.css gn-product-gallery.css gn-footer-payments.css gn-payment-doku.svg gn-payment-paypal.svg storefront-plus.css gn-config.js brand-loader.css brand-loader.js logo-gooninks.svg gooninks-horizontal-logo.svg favicon.svg CNAME robots.txt sitemap.xml _site/
           mkdir -p _site/assets
+          # Generate one crawlable, canonical landing page for every catalogue product.
+          node <<'NODE'
+          const fs = require('fs');
+          const source = fs.readFileSync('_site/app.js', 'utf8');
+          const htmlBase = fs.readFileSync('_site/index.html', 'utf8');
+          const block = source.match(/const PRODUCTS = \\[([\\s\\S]*?)\\]\\.map/);
+          if (!block) throw new Error('Could not locate the product catalogue in app.js');
+          const products = [...block[1].matchAll(/\\['([^']+)','([^']+)',(\\d+),\\d+\\]/g)]
+            .map((m) => ({ id: m[1], name: m[2], price: Number(m[3]) }));
+          if (!products.length) throw new Error('No product pages were generated');
+          for (const product of products) {
+            const slug = encodeURIComponent(product.id);
+            const url = 'https://gooninks.co.id/produk/' + slug + '/';
+            const title = product.name + ' | Koleksi GoO Ninks';
+            const description = 'Lihat detail koleksi ' + product.name + ' dari GoO Ninks. Harga ' +
+              new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(product.price) +
+              '. Konsultasikan ukuran, stok, dan pemesanan melalui GoO Ninks.';
+            let page = htmlBase.replace('<head>', '<head>\\n<base href="/">');
+            page = page.replace('https://gooninks.co.id/', url);
+            page = page.replace(/<title>[\\s\\S]*?<\\/title>/, '<title>' + title + '</title>');
+            page = page.replace(/(<meta[^>]+name="description"[^>]+content=")[^"]*(")/, '$1' + description + '$2');
+            page = page.replace(/(<meta[^>]+property="og:title"[^>]+content=")[^"]*(")/, '$1' + title + '$2');
+            page = page.replace(/(<meta[^>]+property="og:description"[^>]+content=")[^"]*(")/, '$1' + description + '$2');
+            page = page.replace(/(<meta[^>]+property="og:type"[^>]+content=")[^"]*(")/, '$1product$2');
+            page = page.replace('<script defer="" src="app.js?', '<script>window.GN_PRODUCT_PAGE_ID=' + JSON.stringify(product.id) + ';</script>\\n<script defer="" src="app.js?');
+            const dir = '_site/produk/' + slug;
+            fs.mkdirSync(dir, { recursive: true });
+            fs.writeFileSync(dir + '/index.html', page);
+          }
+          console.log('Generated ' + products.length + ' dedicated product pages.');
+          NODE
           # Preserve direct product image URLs but do not publish the retired
           # lookbook's gallery page, metadata or UI assets.
           if [ -d assets/gooninks-lookbook ]; then
