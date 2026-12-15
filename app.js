@@ -213,7 +213,11 @@ function shareProduct(){
  if(!chosenId)return;
  const product=getProduct(chosenId);if(!product)return;
  const url=new URL(location.href);url.searchParams.set('product',chosenId);url.hash='';
- const shareData={title:'GoO Ninks — '+product.name,text:'Lihat koleksi '+product.name+' dari GoO Ninks.',url:url.toString()};
+ const shareData={
+  title:product.name+' — GoO Ninks',
+  text:'Lihat produk '+product.name+' dari GoO Ninks dengan harga '+money(product.price)+'.\n'+url.toString(),
+  url:url.toString()
+ };
  if(navigator.share){
   navigator.share(shareData).catch(error=>{if(error&&error.name!=='AbortError')copyProductLink(url.toString())});
  }else copyProductLink(url.toString());
