@@ -215,7 +215,7 @@ function shareProduct(){
  const url=new URL(location.href);url.searchParams.set('product',chosenId);url.hash='';
  const shareData={
   title:product.name+' — GoO Ninks',
-  text:'Lihat produk '+product.name+' dari GoO Ninks dengan harga '+money(product.price)+'.\n'+url.toString(),
+  text:'Lihat produk '+product.name+' dari GoO Ninks. Harga: '+money(product.price)+'.',
   url:url.toString()
  };
  if(navigator.share){
