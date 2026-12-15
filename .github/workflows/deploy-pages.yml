@@ -49,6 +49,8 @@ on:
       - robots.txt
       - sitemap.xml
       - .github/workflows/deploy-pages.yml
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -156,6 +158,20 @@ jobs:
           if (!block) throw new Error('Could not locate the product catalogue in app.js');
           const products = [...block[1].matchAll(/\['([^']+)','([^']+)',(\d+),\d+\]/g)]
             .map((m) => ({ id: m[1], name: m[2], price: Number(m[3]) }));
+          // Include products created from the admin inventory, not only the source-code catalogue.
+          const config = fs.readFileSync('_site/gn-config.js', 'utf8');
+          const apiUrl = config.match(/url:'([^']+)'/)?.[1];
+          const apiKey = config.match(/publishableKey:'([^']+)'/)?.[1];
+          if (!apiUrl || !apiKey) throw new Error('Supabase public configuration is missing');
+          const inventoryResponse = await fetch(apiUrl + '/rest/v1/gn_inventory?select=sku,catalog_id,product_name,price', { headers: { apikey: apiKey, Authorization: 'Bearer ' + apiKey } });
+          if (!inventoryResponse.ok) throw new Error('Could not read public product inventory: HTTP ' + inventoryResponse.status);
+          const inventoryRows = await inventoryResponse.json();
+          for (const row of inventoryRows) {
+            if (!row.sku || !row.product_name) continue;
+            if (!products.some((product) => product.id === row.sku)) {
+              products.push({ id: row.sku, name: row.product_name, price: Number(row.price) || 0 });
+            }
+          }
           if (!products.length) throw new Error('No product pages were generated');
           const ids = products.map((product) => product.id);
           if (new Set(ids).size !== ids.length) throw new Error('Duplicate product IDs found in catalogue');
