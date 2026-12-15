@@ -22,7 +22,7 @@
 <link href="gn-public.css?v=20261102-ad-carousel1" rel="stylesheet"/>
 <script defer="" src="gn-config.js"></script>
 <script defer="" src="app.js?v=20261215-product-routes"></script>
-<script defer="" src="gn-midtrans.js?v=20261107-turnstile1"></script>
+<script defer="" src="gn-payment.js?v=20261215-doku-paypal"></script>
 <link href="/favicon.svg?v=3" rel="icon" type="image/svg+xml"/><link href="/brand-loader.css" rel="stylesheet"/><link as="image" href="/logo-gooninks.svg" rel="preload" type="image/svg+xml"/><script defer="" src="/brand-loader.js"></script><link href="pages.css?v=20261101-premium2" rel="stylesheet"/><link rel="stylesheet" href="storefront-plus.css?v=20261101-features1"/><link rel="stylesheet" href="/gn-footer-payments.css?v=20261112-brandmarks2"/>
 <link rel="stylesheet" href="gn-product-gallery.css?v=20261215-control-spacing1"/>
 </head>
@@ -91,10 +91,10 @@
   <div class="gn-pay-bottom"><p class="gn-footer-payment-note" data-i18n="footerPayNote">Metode yang dapat dipilih mengikuti aktivasi merchant dan ketersediaan di halaman pembayaran. Ongkos kirim dikonfirmasi secara terpisah.</p><div class="gn-pay-processor"><img src="/gn-payment-doku.svg" width="22" height="22" loading="lazy" decoding="async" alt="Logo DOKU"/><span data-i18n="footerPayLocalBy">Melalui DOKU Checkout</span></div></div>
 </section><small>© <span id="year">2026</span> GoO Ninks. Yogyakarta, Indonesia.</small></footer>
 <div class="overlay" hidden="" id="overlay"></div>
-<aside aria-hidden="true" aria-labelledby="cartTitle" aria-modal="true" class="cart-panel" id="cartPanel" role="dialog" tabindex="-1"><div class="panel-head"><h2 data-i18n="bagTitle" id="cartTitle">Tas Belanja</h2><button aria-label="Tutup" class="close-btn" id="closeCart" type="button">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="subtotal"><span data-i18n="subtotal">Subtotal (estimasi)</span><b id="cartTotal">Rp0</b></div><p data-i18n="cartNote">Isi data penerima lengkap sebelum pembayaran. Ongkos kirim dikonfirmasi terpisah oleh admin.</p><button class="primary-btn checkout-btn" data-i18n="checkout" id="checkoutBtn" type="button">Lanjutkan ke WhatsApp ↗</button><section aria-label="Pembayaran online" class="gn-midtrans-section" id="midtransArea">
-<div class="gn-midtrans-head"><strong data-i18n="payOnline">Bayar online · Midtrans</strong><small id="midtransMode">Menunggu aktivasi</small></div>
-<p class="gn-midtrans-explain" data-i18n="payExplain">Harga produk dapat dibayar melalui Midtrans. <strong>Ongkos kirim belum termasuk</strong> dan akan dikonfirmasi terpisah oleh admin.</p>
-<form hidden="" id="midtransForm">
+<aside aria-hidden="true" aria-labelledby="cartTitle" aria-modal="true" class="cart-panel" id="cartPanel" role="dialog" tabindex="-1"><div class="panel-head"><h2 data-i18n="bagTitle" id="cartTitle">Tas Belanja</h2><button aria-label="Tutup" class="close-btn" id="closeCart" type="button">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="subtotal"><span data-i18n="subtotal">Subtotal (estimasi)</span><b id="cartTotal">Rp0</b></div><p data-i18n="cartNote">Isi data penerima lengkap sebelum pembayaran. Ongkos kirim dikonfirmasi terpisah oleh admin.</p><button class="primary-btn checkout-btn" data-i18n="checkout" id="checkoutBtn" type="button">Lanjutkan ke WhatsApp ↗</button><section aria-label="Pembayaran online" class="gn-payment-section" id="paymentArea">
+<div class="gn-payment-head"><strong data-i18n="payOnline">Bayar online · DOKU</strong><small id="paymentMode">Menunggu aktivasi</small></div>
+<p class="gn-payment-explain" data-i18n="payExplain">Harga produk dapat dibayar melalui DOKU. <strong>Ongkos kirim belum termasuk</strong> dan akan dikonfirmasi terpisah oleh admin.</p>
+<form hidden="" id="paymentForm">
 <label><span data-i18n="payName">Nama lengkap</span><input autocomplete="name" maxlength="100" minlength="2" name="name" required=""/></label>
 <label><span data-i18n="payEmail">Email</span><input autocomplete="email" maxlength="180" name="email" required="" type="email"/></label>
 <label><span data-i18n="payPhone">WhatsApp</span><input autocomplete="tel" maxlength="25" minlength="9" name="phone" required="" type="tel"/></label>
@@ -106,10 +106,10 @@
 <label class="gn-coupon-field"><span>Kode diskon (opsional)</span><input autocomplete="off" name="promo_code" maxlength="32" pattern="[A-Za-z0-9_-]{0,32}" placeholder="Masukkan kode promo"/><small>Diskon yang aktif dihitung otomatis di server dan ditampilkan di halaman pembayaran.</small></label>
 <label class="gn-payment-confirm"><input name="order_consent" required="" type="checkbox"/><span data-i18n="payConsent">Saya setuju data pesanan dan alamat digunakan untuk konfirmasi transaksi serta pengiriman, bukan otomatis untuk promosi.</span></label>
 <label class="gn-payment-confirm"><input name="shipping_ack" required="" type="checkbox"/><span data-i18n="payShippingAck">Saya paham ongkos kirim belum termasuk dan akan dikonfirmasi admin sebelum pengiriman.</span></label>
-<button class="gn-midtrans-pay" data-i18n="payNow" disabled="" id="midtransBtn" type="submit">Bayar via Midtrans ↗</button>
+<button class="gn-payment-pay" data-i18n="payNow" disabled="" id="paymentBtn" type="submit">Bayar via DOKU ↗</button>
 </form>
 <a class="gn-whatsapp-alternative" hidden="" href="https://wa.me/6285740393953" id="gnCheckoutWhatsAppBackup" rel="noopener noreferrer" target="_blank">Butuh bantuan? Pesan via WhatsApp ↗</a>
-<p class="gn-midtrans-info" id="midtransInfo" role="status">Midtrans belum diaktifkan. Gunakan WhatsApp untuk pemesanan.</p>
+<p class="gn-payment-info" id="paymentInfo" role="status">DOKU belum diaktifkan. Gunakan WhatsApp untuk pemesanan.</p>
 </section></div></aside>
 <div aria-hidden="true" aria-labelledby="detailTitle" aria-modal="true" class="detail-modal" id="detailModal" role="dialog" tabindex="-1"><div class="detail-dialog"><button aria-label="Tutup" class="close-btn detail-close" id="detailClose" type="button">×</button><div class="detail-image" id="detailImage"></div><div class="detail-content"><p class="kicker">GOO NINKS · 2026</p><h2 id="detailTitle"></h2><p class="detail-price" id="detailPrice"></p><p data-i18n="detailDesc">Koleksi eksklusif yang terinspirasi wastra Nusantara. Foto asli, ukuran, stok, dan detail bahan dapat dikonfirmasi langsung melalui admin.</p><label data-i18n="sizeLabel" for="sizeInput">Ukuran / catatan (opsional)</label><input data-placeholder="sizePlaceholder" id="sizeInput" maxlength="120" placeholder="Contoh: M, L, custom"/><button class="primary-btn" data-i18n="addBag" id="addToCartBtn" type="button">Tambah ke tas +</button><a class="detail-catalog-link" data-i18n="verifyCatalog" href="/collection.html">Lihat foto di katalog resmi ↗</a></div></div></div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
