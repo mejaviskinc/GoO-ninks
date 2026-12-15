@@ -177,7 +177,25 @@ jobs:
             fs.mkdirSync(dir, { recursive: true });
             fs.writeFileSync(dir + '/index.html', page);
           }
-          console.log('Generated ' + products.length + ' dedicated product pages.');
+          // Add every generated product route to the public sitemap as well.
+          const sitemapPath = '_site/sitemap.xml';
+          let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+          const productUrls = products.map((product) =>
+            '<url><loc>https://gooninks.co.id/produk/' + encodeURIComponent(product.id) + '/</loc></url>'
+          ).join('\\n');
+          sitemap = sitemap.replace('</urlset>', productUrls + '\\n</urlset>');
+          fs.writeFileSync(sitemapPath, sitemap);
+          // Fail the deployment if even one product page is missing key metadata or its route ID.
+          for (const product of products) {
+            const pagePath = '_site/produk/' + encodeURIComponent(product.id) + '/index.html';
+            const page = fs.readFileSync(pagePath, 'utf8');
+            if (!page.includes('<title>' + product.name + ' | Koleksi GoO Ninks</title>') ||
+                !page.includes('window.GN_PRODUCT_PAGE_ID=' + JSON.stringify(product.id)) ||
+                !page.includes('https://gooninks.co.id/produk/' + encodeURIComponent(product.id) + '/')) {
+              throw new Error('Product page validation failed: ' + product.id);
+            }
+          }
+          console.log('Generated and validated ' + products.length + ' dedicated product pages and sitemap URLs.');
           NODE
           # Preserve direct product image URLs but do not publish the retired
           # lookbook's gallery page, metadata or UI assets.
