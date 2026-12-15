@@ -184,8 +184,8 @@ jobs:
           let sitemap = fs.readFileSync(sitemapPath, 'utf8');
           const productUrls = products.map((product) =>
             '<url><loc>https://gooninks.co.id/produk/' + encodeURIComponent(product.id) + '/</loc></url>'
-          ).join('\\n');
-          sitemap = sitemap.replace('</urlset>', productUrls + '\\n</urlset>');
+          ).join(String.fromCharCode(10));
+          sitemap = sitemap.replace('</urlset>', productUrls + String.fromCharCode(10) + '</urlset>');
           fs.writeFileSync(sitemapPath, sitemap);
           // Fail the deployment if even one product page is missing key metadata or its route ID.
           for (const product of products) {
@@ -198,6 +198,9 @@ jobs:
               throw new Error('Product page or sitemap validation failed: ' + product.id);
             }
           }
+          if (sitemap.includes('\\\\n')) throw new Error('Sitemap contains escaped newline text');
+          if ((sitemap.match(/<url>/g) || []).length < products.length) throw new Error('Sitemap is missing product URLs');
+          if (!sitemap.trim().endsWith('</urlset>')) throw new Error('Sitemap XML closing tag is missing');
           const generated = fs.readdirSync('_site/produk');
           if (generated.length !== products.length) throw new Error('Generated product page count does not match catalogue');
           console.log('Generated and validated ' + products.length + ' dedicated product pages and sitemap URLs.');
