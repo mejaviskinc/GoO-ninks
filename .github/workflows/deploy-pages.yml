@@ -157,6 +157,8 @@ jobs:
           const products = [...block[1].matchAll(/\['([^']+)','([^']+)',(\d+),\d+\]/g)]
             .map((m) => ({ id: m[1], name: m[2], price: Number(m[3]) }));
           if (!products.length) throw new Error('No product pages were generated');
+          const ids = products.map((product) => product.id);
+          if (new Set(ids).size !== ids.length) throw new Error('Duplicate product IDs found in catalogue');
           for (const product of products) {
             const slug = encodeURIComponent(product.id);
             const url = 'https://gooninks.co.id/produk/' + slug + '/';
@@ -191,10 +193,13 @@ jobs:
             const page = fs.readFileSync(pagePath, 'utf8');
             if (!page.includes('<title>' + product.name + ' | Koleksi GoO Ninks</title>') ||
                 !page.includes('window.GN_PRODUCT_PAGE_ID=' + JSON.stringify(product.id)) ||
-                !page.includes('https://gooninks.co.id/produk/' + encodeURIComponent(product.id) + '/')) {
-              throw new Error('Product page validation failed: ' + product.id);
+                !page.includes('https://gooninks.co.id/produk/' + encodeURIComponent(product.id) + '/') ||
+                !sitemap.includes('<loc>https://gooninks.co.id/produk/' + encodeURIComponent(product.id) + '/</loc>')) {
+              throw new Error('Product page or sitemap validation failed: ' + product.id);
             }
           }
+          const generated = fs.readdirSync('_site/produk');
+          if (generated.length !== products.length) throw new Error('Generated product page count does not match catalogue');
           console.log('Generated and validated ' + products.length + ' dedicated product pages and sitemap URLs.');
           NODE
           # Preserve direct product image URLs but do not publish the retired
