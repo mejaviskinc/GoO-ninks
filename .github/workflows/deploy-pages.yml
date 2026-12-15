@@ -168,7 +168,12 @@ jobs:
           const inventoryRows = await inventoryResponse.json();
           for (const row of inventoryRows) {
             if (!row.sku || !row.product_name) continue;
-            if (!products.some((product) => product.id === row.sku)) {
+            const existing = products.find((product) => product.id === row.catalog_id || product.id === row.sku);
+            if (existing) {
+              existing.id = row.sku;
+              existing.name = row.product_name;
+              existing.price = Number(row.price) || 0;
+            } else {
               products.push({ id: row.sku, name: row.product_name, price: Number(row.price) || 0 });
             }
           }
