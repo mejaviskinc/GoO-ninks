@@ -1,4 +1,4 @@
-/* Payment routing: switch new orders to DOKU only when production is configured. */
+/* Payment routing: DOKU for local checkout and PayPal for international checkout. */
 (()=>{'use strict';
 const form=document.getElementById('paymentForm');
 if(!form)return;
@@ -31,7 +31,7 @@ const tr=key=>(PAYMENT_MESSAGES[local()]||PAYMENT_MESSAGES.id)[key]||(ORDER_LABE
 const ORDER_LABELS={"id":{"payDOKUButton":"Bayar melalui DOKU ↗","manualButton":"Ajukan Pesanan ke Admin ↗","postalInvalid":"Kode pos harus 5 angka.","manualSaved":"Data permintaan tercatat di Manajemen Pelanggan. Mengarahkan ke WhatsApp untuk konfirmasi; pesanan belum dibayar.","manualFailed":"Gagal menyimpan data pesanan. Jangan lanjutkan sebelum data tercatat."},"en":{"payDOKUButton":"Pay securely with DOKU ↗","manualButton":"Send Order Request ↗","postalInvalid":"Postal code must be 5 digits.","manualSaved":"Order details saved. Redirecting to WhatsApp for confirmation; this is not a paid order.","manualFailed":"Could not save your order. Please try again before continuing."},"nl":{"payDOKUButton":"Veilig betalen via DOKU ↗","manualButton":"Bestelaanvraag versturen ↗","postalInvalid":"De postcode moet 5 cijfers bevatten.","manualSaved":"Bestelgegevens opgeslagen. Doorsturen naar WhatsApp voor bevestiging; nog niet betaald.","manualFailed":"Bestelling opslaan is mislukt. Probeer het opnieuw."},"ko":{"payDOKUButton":"DOKU 결제하기 ↗","manualButton":"주문 요청 제출 ↗","postalInvalid":"우편번호는 숫자 5자리여야 합니다.","manualSaved":"주문 정보가 저장되었습니다. WhatsApp으로 이동하여 확인하며, 아직 결제되지 않았습니다.","manualFailed":"주문 정보를 저장하지 못했습니다. 다시 시도해 주세요."}};
 const cfg=window.GN_CONFIG;
 if(!cfg?.url||!cfg?.publishableKey){info.textContent=tr('noConnect');return;}
-let provider='doku',endpoint=cfg.url+'/functions/v1/gn-doku-checkout';
+const endpoint=cfg.url+'/functions/v1/gn-doku-checkout';
 const CHOICE_LABELS={
  id:{title:'Pilih Metode Pembayaran',subtitle:'Pilih wilayah pembayaran untuk melanjutkan pesanan.',local:'Pembayaran Lokal',localDesc:'Indonesia · melalui {provider}',international:'Pembayaran Internasional',internationalDesc:'PayPal · untuk pembeli luar negeri',soon:'Belum aktif',notice:'PayPal untuk pembayaran internasional sedang disiapkan dan belum dapat menerima transaksi. Tidak ada pesanan yang dibayar. Untuk saat ini, pilih pembayaran lokal untuk melanjutkan.',close:'Tutup pilihan pembayaran'},
  en:{title:'Choose Payment Method',subtitle:'Select a payment region to continue your order.',local:'Local Payment',localDesc:'Indonesia · via {provider}',international:'International Payment',internationalDesc:'PayPal · for overseas customers',soon:'Coming soon',notice:'International PayPal checkout is being set up and cannot accept payments yet. No payment has been made. Please choose Local Payment to continue for now.',close:'Close payment options'},
