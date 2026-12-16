@@ -111,7 +111,58 @@
 </style>
 <link rel="stylesheet" href="/gn-footer-payments.css?v=20261112-brandmarks2"/>
 <link rel="stylesheet" href="gn-product-gallery.css?v=20261215-control-spacing1"/>
-<style id="gn-product-action-styles">#detailModal .detail-buy-now{margin-top:8px;background:#292d27;color:#fff}#detailModal #addToCartBtn{margin-top:10px}#detailModal .detail-buy-now:hover{background:#505742}</style></head>
+<style id="gn-product-action-styles">#detailModal .detail-buy-now{margin-top:8px;background:#292d27;color:#fff}#detailModal #addToCartBtn{margin-top:10px}#detailModal .detail-buy-now:hover{background:#505742}</style><!-- GN_CHECKOUT_LAYOUT_OVERRIDE -->
+<style id="gnCheckoutLayoutOverride">
+/* Checkout layout: labels always sit above their controls, including on mobile. */
+#paymentArea { width:100% !important; max-width:100% !important; min-width:0 !important; }
+#paymentArea #paymentForm:not([hidden]) {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  gap:14px !important; width:100% !important; max-width:100% !important; min-width:0 !important;
+}
+#paymentArea #paymentForm > label:not(.gn-payment-confirm) {
+  display:flex !important; flex-direction:column !important; align-items:stretch !important;
+  justify-content:flex-start !important; position:static !important; float:none !important;
+  gap:6px !important; width:100% !important; max-width:100% !important; min-width:0 !important;
+  margin:0 !important; padding:0 !important; text-align:left !important;
+}
+#paymentArea #paymentForm > label:not(.gn-payment-confirm) > span {
+  display:block !important; position:static !important; float:none !important;
+  width:100% !important; margin:0 !important; padding:0 !important; order:0 !important;
+  font-size:13px !important; line-height:1.45 !important; font-weight:600 !important;
+}
+#paymentArea #paymentForm > label:not(.gn-payment-confirm) > input,
+#paymentArea #paymentForm > label:not(.gn-payment-confirm) > textarea,
+#paymentArea #paymentForm > label:not(.gn-payment-confirm) > select {
+  display:block !important; position:static !important; float:none !important;
+  order:1 !important; flex:0 0 auto !important; width:100% !important;
+  min-width:0 !important; max-width:100% !important; min-height:48px !important;
+  margin:0 !important; box-sizing:border-box !important; font-size:16px !important;
+}
+#paymentArea #paymentForm > label.gn-coupon-field {
+  display:flex !important; flex-direction:column !important; gap:8px !important;
+  width:100% !important; box-sizing:border-box !important; padding:14px !important;
+}
+#paymentArea #paymentForm > label.gn-payment-confirm {
+  display:grid !important; grid-template-columns:22px minmax(0,1fr) !important;
+  align-items:start !important; gap:10px !important; width:100% !important;
+  min-width:0 !important; margin:0 !important; padding:0 !important;
+  font-size:14px !important; line-height:1.5 !important;
+}
+#paymentArea #paymentForm > label.gn-payment-confirm > input[type=checkbox] {
+  display:block !important; position:static !important; width:20px !important;
+  height:20px !important; min-width:20px !important; margin:2px 0 0 !important;
+}
+#paymentArea #paymentForm > #paymentBtn { width:100% !important; min-height:52px !important; }
+#paymentArea #paymentForm input:focus-visible,
+#paymentArea #paymentForm textarea:focus-visible { outline:2px solid #907b52 !important; outline-offset:2px !important; }
+@media(max-width:600px) {
+  #paymentArea { padding-left:0 !important; padding-right:0 !important; }
+  #paymentArea #paymentForm:not([hidden]) { gap:13px !important; }
+  #paymentArea #paymentForm > label:not(.gn-payment-confirm) > span { font-size:13px !important; }
+  #paymentArea #paymentForm textarea { min-height:104px !important; }
+}
+</style>
+</head>
 <body data-page="home">
 <div aria-label="Memuat GoO Ninks" class="gn-boot-loader" id="gnBootLoader" role="status"><div class="gn-boot-content"><img alt="" class="gn-boot-logo" decoding="async" height="214" src="/logo-gooninks.svg" width="330"/><div class="gn-boot-caption">CRAFTED IN YOGYAKARTA</div><div aria-hidden="true" class="gn-boot-progress"><span></span></div></div></div>
 <a class="skip-link" data-i18n="skip" href="#main">Langsung ke konten</a>
