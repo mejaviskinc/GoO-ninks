@@ -21,7 +21,7 @@
 <link href="styles.css?v=20261022-shipping-checkout1" rel="stylesheet"/>
 <link href="gn-public.css?v=20261102-ad-carousel1" rel="stylesheet"/>
 <script defer="" src="gn-config.js"></script>
-<script defer="" src="app.js?v=20261216-collection-full-catalog-fix"></script>
+<script defer="" src="app.js?v=20261216-product-detail-checkout"></script>
 <script defer="" src="gn-payment.js?v=20261215-doku-paypal"></script>
 <link href="/favicon.svg?v=3" rel="icon" type="image/svg+xml"/><link href="/brand-loader.css" rel="stylesheet"/><link as="image" href="/logo-gooninks.svg" rel="preload" type="image/svg+xml"/><script defer="" src="/brand-loader.js"></script><link href="pages.css?v=20261101-premium2" rel="stylesheet"/><link rel="stylesheet" href="storefront-plus.css?v=20261101-features1"/><link rel="stylesheet" href="/gn-footer-payments.css?v=20261112-brandmarks2"/>
 <link rel="stylesheet" href="gn-product-gallery.css?v=20261215-control-spacing1"/>
@@ -46,7 +46,7 @@
 #gnPaymentChoice .gn-payment-choice-notice{margin:12px 0 0;padding:13px 14px;border:1px solid #dccfb8;border-radius:5px;background:#faf6ee;color:#6b573f;font-size:12px;line-height:1.65}
 @media(max-width:380px){#gnPaymentChoice .gn-payment-choice-button{grid-template-columns:32px minmax(0,1fr) auto;gap:9px;padding:12px 10px}#gnPaymentChoice .gn-choice-icon{width:32px;height:32px}#gnPaymentChoice .gn-choice-name{font-size:13px}#gnPaymentChoice .gn-choice-description{font-size:10px}}
 </style>
-</head>
+<style id="gn-product-action-styles">#detailModal .detail-buy-now{margin-top:8px;background:#292d27;color:#fff}#detailModal #addToCartBtn{margin-top:10px}#detailModal .detail-buy-now:hover{background:#505742}</style></head>
 <body data-page="collection">
 <div aria-label="Memuat GoO Ninks" class="gn-boot-loader" id="gnBootLoader" role="status"><div class="gn-boot-content"><img alt="" class="gn-boot-logo" decoding="async" height="214" src="/logo-gooninks.svg" width="330"/><div class="gn-boot-caption">CRAFTED IN YOGYAKARTA</div><div aria-hidden="true" class="gn-boot-progress"><span></span></div></div></div>
 <a class="skip-link" data-i18n="skip" href="#main">Langsung ke konten</a>
@@ -148,7 +148,7 @@
 <a class="gn-whatsapp-alternative" hidden="" href="https://wa.me/6285740393953" id="gnCheckoutWhatsAppBackup" rel="noopener noreferrer" target="_blank">Butuh bantuan? Pesan via WhatsApp ↗</a>
 <p class="gn-payment-info" id="paymentInfo" role="status">DOKU belum diaktifkan. Gunakan WhatsApp untuk pemesanan.</p>
 </section></div></aside>
-<div aria-hidden="true" aria-labelledby="detailTitle" aria-modal="true" class="detail-modal" id="detailModal" role="dialog" tabindex="-1"><div class="detail-dialog"><button aria-label="Tutup" class="close-btn detail-close" id="detailClose" type="button">×</button><div class="detail-image" id="detailImage"></div><div class="detail-content"><p class="kicker">GOO NINKS · 2026</p><h2 id="detailTitle"></h2><p class="detail-price" id="detailPrice"></p><p data-i18n="detailDesc">Koleksi eksklusif yang terinspirasi wastra Nusantara. Foto asli, ukuran, stok, dan detail bahan dapat dikonfirmasi langsung melalui admin.</p><label data-i18n="sizeLabel" for="sizeInput">Ukuran / catatan (opsional)</label><input data-placeholder="sizePlaceholder" id="sizeInput" maxlength="120" placeholder="Contoh: M, L, custom"/><button class="primary-btn" data-i18n="addBag" id="addToCartBtn" type="button">Tambah ke tas +</button><a class="detail-catalog-link" data-i18n="verifyCatalog" href="/collection.html">Lihat foto di katalog resmi ↗</a></div></div></div>
+<div aria-hidden="true" aria-labelledby="detailTitle" aria-modal="true" class="detail-modal" id="detailModal" role="dialog" tabindex="-1"><div class="detail-dialog"><button aria-label="Tutup" class="close-btn detail-close" id="detailClose" type="button">×</button><div class="detail-image" id="detailImage"></div><div class="detail-content"><p class="kicker">GOO NINKS · 2026</p><h2 id="detailTitle"></h2><p class="detail-price" id="detailPrice"></p><p data-i18n="detailDesc">Koleksi eksklusif yang terinspirasi wastra Nusantara. Foto asli, ukuran, stok, dan detail bahan dapat dikonfirmasi langsung melalui admin.</p><label data-i18n="sizeLabel" for="sizeInput">Ukuran / catatan (opsional)</label><input data-placeholder="sizePlaceholder" id="sizeInput" maxlength="120" placeholder="Contoh: M, L, custom"/><button class="primary-btn detail-buy-now" id="buyNowBtn" type="button">Beli Sekarang ↗</button><button class="primary-btn" data-i18n="addBag" id="addToCartBtn" type="button">Masukkan Keranjang +</button><a class="detail-catalog-link" data-i18n="verifyCatalog" href="/collection.html">Lihat foto di katalog resmi ↗</a></div></div></div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
 <script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script>
 <script defer="" src="gn-public.js?v=20261216-collection-full-catalog-fix"></script>
