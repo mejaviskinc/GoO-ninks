@@ -162,8 +162,21 @@
   }
  }
  async function inventory(){
-  const {data,error}=await api.from('gn_inventory').select('sku,catalog_id,product_name,price,stock,visible,image_url,category,archived,preorder,preorder_lead_days,gallery_media');
-  if(error){console.warn('Inventory:',error.message);return}products=data||[];
+  const inventoryFields='sku,catalog_id,product_name,price,stock,visible,image_url,category,archived,preorder,preorder_lead_days,gallery_media';
+  let {data,error}=await api.from('gn_inventory').select(inventoryFields);
+  // Older production schemas may not yet have the optional gallery_media column.
+  // Retry the catalog query without that field so one gallery migration cannot blank the whole storefront.
+  if(error && /gallery_media|column/i.test([error.message,error.details,error.hint].filter(Boolean).join(' '))){
+   console.warn('Inventory gallery field unavailable; retrying core catalog fields.',error);
+   ({data,error}=await api.from('gn_inventory').select('sku,catalog_id,product_name,price,stock,visible,image_url,category,archived,preorder,preorder_lead_days'));
+  }
+  if(error){
+   console.error('GoO Ninks inventory could not be loaded:',{code:error.code,message:error.message,details:error.details,hint:error.hint});
+   const grid=document.querySelector('#productGrid');
+   if(grid){grid.replaceChildren();const note=el('p','catalog-load-error','Katalog belum dapat dimuat. Silakan muat ulang halaman beberapa saat lagi.');note.setAttribute('role','status');grid.append(note)}
+   return;
+  }
+  products=data||[];
   if(typeof PRODUCTS!=='undefined'){
    const known=new Set(PRODUCTS.map(p=>p.id));
    products.forEach(row=>{
@@ -173,7 +186,7 @@
     PRODUCTS.push({id:catalogId,name:row.product_name||row.sku,price:Number(row.price)||0,i:index,look:'01',visible:false});
     known.add(catalogId);known.add(row.sku);
    });
-   let cartSkuChanged=false;PRODUCTS.forEach(p=>{const oldSku=p.id;const r=products.find(x=>x.catalog_id===oldSku);if(r){p.id=r.sku;p.name=r.product_name;p.price=r.price;p.stock=r.stock;p.visible=Boolean(r.visible&&!r.archived&&(r.stock===null||Number(r.stock)>=1));p.image_url=validUrl(r.image_url);p.category=r.category;p.preorder=r.preorder;p.preorder_lead_days=r.preorder_lead_days;if(oldSku!==r.sku){cart.forEach(item=>{if(item.id===oldSku){item.id=r.sku;cartSkuChanged=true}})}}else p.visible=false});if(cartSkuChanged)persist();window.GN_INVENTORY_READY=true;if(typeof renderProducts==='function')renderProducts();if(typeof window.GN_SYNC_CART_STOCK==='function')window.GN_SYNC_CART_STOCK();else if(typeof renderCart==='function')renderCart();
+   let cartSkuChanged=false;PRODUCTS.forEach(p=>{const oldSku=p.id;const r=products.find(x=>(x.catalog_id||x.sku)===oldSku||x.sku===oldSku);if(r){p.id=r.sku;p.name=r.product_name;p.price=r.price;p.stock=r.stock;p.visible=Boolean(r.visible&&!r.archived&&(r.preorder||r.stock===null||Number(r.stock)>=1));p.image_url=validUrl(r.image_url);p.category=r.category;p.preorder=r.preorder;p.preorder_lead_days=r.preorder_lead_days;if(oldSku!==r.sku){cart.forEach(item=>{if(item.id===oldSku){item.id=r.sku;cartSkuChanged=true}})}}else p.visible=false});if(cartSkuChanged)persist();window.GN_INVENTORY_READY=true;if(typeof renderProducts==='function')renderProducts();if(typeof window.GN_SYNC_CART_STOCK==='function')window.GN_SYNC_CART_STOCK();else if(typeof renderCart==='function')renderCart();
    const routeId=window.GN_PRODUCT_PAGE_ID||new URLSearchParams(location.search).get('product');
    if(routeId){const target=PRODUCTS.find(p=>p.id===routeId);if(target){openDetail(routeId);const row=products.find(x=>x.sku===routeId);if(row)detailMedia(row)}}
   }
