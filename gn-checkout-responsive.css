@@ -1,0 +1,249 @@
+/* GoO Ninks checkout: responsive, isolated layout for the DOKU/PayPal order form. */
+#paymentArea,
+#paymentArea * { box-sizing: border-box; }
+
+#paymentArea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 18px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid #ded8cc;
+  color: #282723;
+  font-family: 'DM Sans', Arial, sans-serif;
+  text-align: left;
+}
+
+#paymentArea[hidden],
+#paymentForm[hidden],
+#gnCheckoutWhatsAppBackup[hidden] { display: none !important; }
+
+#paymentArea .gn-payment-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 8px;
+}
+
+#paymentArea .gn-payment-head strong {
+  display: block;
+  min-width: 0;
+  color: #292824;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+#paymentArea .gn-payment-head small {
+  display: inline-block;
+  color: #66745b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#paymentArea .gn-payment-explain,
+#paymentArea .gn-payment-info {
+  display: block;
+  width: 100%;
+  margin: 8px 0 16px;
+  color: #777267;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#paymentArea form:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#paymentArea form > label:not(.gn-payment-confirm) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #34332e;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+}
+
+#paymentArea form > label:not(.gn-payment-confirm) > span {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+#paymentArea input:not([type="checkbox"]),
+#paymentArea textarea,
+#paymentArea select {
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border: 1px solid #d5d0c5 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  color: #292824 !important;
+  font: 400 14px/1.45 'DM Sans', Arial, sans-serif !important;
+  box-shadow: none;
+}
+
+#paymentArea textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+#paymentArea input:not([type="checkbox"]):focus,
+#paymentArea textarea:focus,
+#paymentArea select:focus {
+  border-color: #907b52 !important;
+  outline: 2px solid #907b5226;
+  outline-offset: 1px;
+}
+
+#paymentArea input::placeholder,
+#paymentArea textarea::placeholder {
+  color: #99958c;
+  opacity: 1;
+}
+
+#paymentArea .gn-coupon-field {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 2px 0 0 !important;
+  padding: 14px !important;
+  border: 1px solid #e2dac8;
+  background: #f8f4ea;
+}
+
+#paymentArea .gn-coupon-field small {
+  display: block;
+  color: #817b70;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+#paymentArea .gn-payment-confirm {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #393832;
+  font-size: 13px;
+  font-weight: 400 !important;
+  line-height: 1.55;
+  text-align: left;
+}
+
+#paymentArea .gn-payment-confirm input[type="checkbox"] {
+  display: block;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 1px 0 0 !important;
+  padding: 0;
+  accent-color: #343a2e;
+}
+
+#paymentArea .gn-payment-confirm span {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#paymentArea #gnCheckoutTurnstile,
+#paymentArea .cf-turnstile {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 4px 0 0;
+  overflow: hidden;
+}
+
+#paymentArea #gnCheckoutTurnstile iframe,
+#paymentArea .cf-turnstile iframe {
+  max-width: 100%;
+}
+
+#paymentArea .gn-payment-pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 52px;
+  margin: 2px 0 0 !important;
+  padding: 13px 18px !important;
+  border: 1px solid #292923 !important;
+  border-radius: 4px !important;
+  background: #292923 !important;
+  color: #fff !important;
+  font: 700 13px/1.4 'DM Sans', Arial, sans-serif !important;
+  letter-spacing: 1px;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+
+#paymentArea .gn-payment-pay:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+#paymentArea .gn-payment-pay:not(:disabled):hover {
+  background: #4b5142 !important;
+  border-color: #4b5142 !important;
+}
+
+#paymentArea .gn-whatsapp-alternative {
+  display: block;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #paymentArea { padding-top: 15px; }
+  #paymentArea .gn-payment-head strong { font-size: 15px; }
+  #paymentArea .gn-payment-explain,
+  #paymentArea .gn-payment-info { font-size: 12px; }
+  #paymentArea form:not([hidden]) { gap: 12px; }
+  #paymentArea form > label:not(.gn-payment-confirm) { font-size: 12px; }
+  #paymentArea input:not([type="checkbox"]),
+  #paymentArea textarea,
+  #paymentArea select { font-size: 14px !important; }
+}
