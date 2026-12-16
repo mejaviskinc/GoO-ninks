@@ -194,7 +194,7 @@
   photos();new MutationObserver(photos).observe(grid,{childList:true});
   if(document.body.dataset.page==='collection'){
     const wrap=document.querySelector('.catalog-controls');let selected='all';
-    const cats=[...new Set(products.filter(x=>x.visible&&!x.archived).map(x=>x.category).filter(Boolean))];
+    const cats=[...new Set(products.filter(x=>x.visible&&!x.archived&&(x.stock===null||x.stock===undefined||x.stock===''||Number(x.stock)>0||x.preorder)).map(x=>x.category).filter(Boolean))];
     if(wrap&&cats.length>1){
      const chooser=el('div','gn-category-filters');chooser.setAttribute('aria-label','Filter kategori produk');
      const labels=['Semua Kategori',...cats];
